@@ -1,25 +1,24 @@
-# Awanish Mishra — Portfolio Website
+# Awanish Mishra — Scroll-Driven Portfolio
 
-Personal developer portfolio for **Awanish Mishra**, Node.js Full Stack Developer (Backend / Cloud) with 7.5+ years of experience building scalable web applications, AWS serverless architectures, and high-concurrency examination platforms serving 300,000+ candidates.
+**Live:** https://awanish-portfolio-tau.vercel.app  
+**Resume PDF:** https://awanish-portfolio-tau.vercel.app/resume.pdf
 
-## Features
+A scroll-driven interactive story — **"From one query to thousands of candidates"** — built with **Next.js 15 (App Router)**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**, configured for static export (`output: 'export'`) on Vercel.
 
-- **Dark / Light Mode** with system preference persistence (`localStorage`)
-- **Interactive Cloud Terminal** hero widget (`whoami`, `stack.json`, `aws.cli`, `certs`)
-- **Filterable Technical Stack** across Languages & Frameworks, Databases, AWS Cloud (15 services), DevOps & IaC, and AI Tools
-- **Career Timeline** covering Vensysco Technologies, ThinkExam (Ginger Webs), and Persystent Software Solution
-- **Selected Projects Showcase** with direct links to live portals and applications
-- **Certifications & Education** (OCI Architect Professional, OCI Architect Associate, MCA)
-- **Built-in Resume Download** (`/Awanish_Mishra_Resume.pdf`)
-- **Direct Contact Hub** with 1-click Copy Email, Call, GitHub, and pre-filled Email / WhatsApp message composer
-- **Vercel-Ready** with `vercel.json` SPA rewrites, immutable asset caching, and security headers
+## Chapters
 
-## Tech Stack
+- **Opening** — Single glowing amber data dot introducing Awanish Mishra
+- **Chapter 01 · The First Line** *(May 2019 – Jun 2021 · Persystent Software Solution)* — Dot morphs into a blinking cursor inside a JS/MySQL snippet
+- **Chapter 02 · Exam Day** *(Jun 2021 – May 2026 · ThinkExam)* — Dot multiplies into a crowd of 60 dots, live counter to `300,000+`, and Excel rows flowing into MySQL
+- **Chapter 03 · Into the Cloud** *(May 2026 – Present · Vensysco Technologies)* — Scroll-drawn SVG serverless architecture diagram (`Candidates → Amazon Cognito → AWS Lambda → RDS / S3` + `GitHub Actions`)
+- **Chapter 04 · Proof** — Quick-jumpable sections for Summary, Companies (with logos), ThinkExam Clients (`ALLEN`: CSAT, DSAT, ALLEN Plus; `MADE EASY`: NST, Online MADE EASY, MADE EASY Challenge; `NLET`), Live Projects, Certifications & Education, and YouTube Playlists
+- **Ending** — Email, WhatsApp, Resume PDF, LinkedIn, GitHub, YouTube, and Phone
 
-- [React 18](https://react.dev/)
-- [Vite 6](https://vitejs.dev/)
-- [Tailwind CSS 3](https://tailwindcss.com/)
-- [Lucide Icons](https://lucide.dev/)
+## Accessibility & Performance
+
+- Full **reduced motion** static fallback (`<MotionConfig reducedMotion="user">` + `useReducedMotion()`)
+- **Chapter progress bar** + desktop traveling dot rail + **`Skip to summary`** recruiter shortcut
+- Static export (`out/`), OpenGraph/Twitter preview metadata, security headers in `vercel.json`
 
 ## Local Development
 
@@ -31,12 +30,6 @@ npm run dev
 ## Production Build
 
 ```bash
+npx tsc --noEmit
 npm run build
-npm run preview
 ```
-
-## Deploy to Vercel
-
-1. Go to [vercel.com/new](https://vercel.com/new) and import `Awanish10/awanish-portfolio`.
-2. Vercel auto-detects **Vite** (`npm run build` → `dist`).
-3. Click **Deploy**.
