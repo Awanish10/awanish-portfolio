@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
-import { chapters } from '@/data/story';
+import { chapters, links } from '@/data/story';
 
 interface ProgressNavProps {
   activeChapter: string;
@@ -42,7 +42,11 @@ export default function ProgressNav({ activeChapter, reduced }: ProgressNavProps
             onClick={() => window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })}
             className="flex items-center gap-2.5 text-left min-w-0 group"
           >
-            <span className="h-2.5 w-2.5 rounded-full data-dot-glow shrink-0 transition-transform group-hover:scale-125" />
+            <img
+              src={links.avatar}
+              alt="Awanish Mishra"
+              className="h-6 w-6 rounded-full object-cover object-left ring-1 ring-amber-400/60 shrink-0"
+            />
             <span className="font-mono text-xs text-slate-200 truncate group-hover:text-amber-200 transition-colors">
               Awanish Mishra
             </span>

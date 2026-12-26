@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   Download,
   Github,
+  Linkedin,
   Mail,
   MessageCircle,
   Phone,
@@ -41,8 +42,18 @@ export default function EndingSection({ reduced }: EndingSectionProps) {
         {...revealProps}
         className="relative max-w-2xl mx-auto text-center my-auto space-y-8"
       >
-        <div className="flex justify-center" aria-hidden="true">
-          <span className="h-3.5 w-3.5 rounded-full data-dot-glow" />
+        <div className="flex justify-center">
+          <div className="relative">
+            <img
+              src={links.avatar}
+              alt="Awanish Mishra"
+              className="h-20 w-20 rounded-full object-cover object-left ring-2 ring-amber-400/50 shadow-[0_0_32px_-6px_rgba(251,191,36,0.4)]"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-0.5 -right-0.5 h-4 w-4 rounded-full data-dot-glow ring-2 ring-[#0b1120]"
+            />
+          </div>
         </div>
 
         <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.18] text-slate-100">
@@ -81,6 +92,17 @@ export default function EndingSection({ reduced }: EndingSectionProps) {
 
         {/* Tier 2: Profiles & Direct Phone */}
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 pt-2 text-xs font-mono text-slate-300">
+          <a
+            href={links.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 hover:text-amber-200 transition-colors"
+          >
+            <Linkedin className="h-3.5 w-3.5" />
+            <span>LinkedIn</span>
+            <ArrowUpRight className="h-3 w-3 opacity-60" />
+          </a>
+
           <a
             href={links.github}
             target="_blank"

@@ -127,6 +127,8 @@ export const links = {
   email: 'awanishkumarmishra8@gmail.com',
   github: 'https://github.com/Awanish10',
   githubLabel: 'github.com/Awanish10',
+  linkedin: 'https://www.linkedin.com/in/awanish-mishra-919885189/',
+  avatar: '/profile.jpg',
   resume: '/resume.pdf',
   phone: '+91-87263-85848',
   phoneHref: 'tel:+918726385848',
