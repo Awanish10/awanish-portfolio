@@ -87,10 +87,18 @@ export const certifications = [
   {
     title: 'Oracle Cloud Infrastructure Certified Architect Professional',
     level: 'Professional',
+    issued: 'Nov 2026',
+    validUntil: 'Nov 2028',
+    credentialId: '332830890OCICAP2026OPN',
+    url: '/certificates/oci-architect-professional.jpg',
   },
   {
     title: 'Oracle Cloud Infrastructure Certified Architect Associate',
     level: 'Associate',
+    issued: 'Sep 2026',
+    validUntil: 'Sep 2028',
+    credentialId: '332830890OCI26CAA',
+    url: '/certificates/oci-architect-associate.jpg',
   },
 ];
 

@@ -267,12 +267,15 @@ export default function ProofSection({ reduced }: ProofSectionProps) {
           </h3>
           <div className="grid md:grid-cols-3 gap-4">
             {certifications.map((cert, i) => (
-              <div
+              <a
                 key={cert.title}
-                className={`rounded-2xl border p-5 flex flex-col justify-between gap-5 ${
+                href={cert.url}
+                target="_blank"
+                rel="noreferrer"
+                className={`group rounded-2xl border p-5 flex flex-col justify-between gap-4 transition-all hover:-translate-y-0.5 ${
                   i === 0
-                    ? 'border-amber-400/35 bg-gradient-to-br from-amber-500/[0.1] to-slate-900/70'
-                    : 'border-slate-700/60 surface-glass'
+                    ? 'border-amber-400/35 bg-gradient-to-br from-amber-500/[0.1] to-slate-900/70 hover:border-amber-400/60'
+                    : 'border-slate-700/60 surface-glass hover:border-amber-400/40'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -285,8 +288,17 @@ export default function ProofSection({ reduced }: ProofSectionProps) {
                     {cert.level}
                   </span>
                 </div>
-                <p className="text-sm font-medium text-slate-100 leading-snug">{cert.title}</p>
-              </div>
+                <p className="text-sm font-medium text-slate-100 leading-snug group-hover:text-amber-200 transition-colors">
+                  {cert.title}
+                </p>
+                <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 font-mono text-[10px] text-slate-400">
+                  <span>{cert.issued} – {cert.validUntil}</span>
+                  <span className="inline-flex items-center gap-1 text-sky-300/90 shrink-0">
+                    View
+                    <ArrowUpRight className="h-3 w-3" />
+                  </span>
+                </div>
+              </a>
             ))}
 
             <div className="rounded-2xl border border-slate-700/60 surface-glass p-5 flex flex-col justify-between gap-5">
