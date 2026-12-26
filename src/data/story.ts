@@ -69,6 +69,10 @@ export const recruiterSummary = [
   { label: 'Core Stack', value: 'TypeScript, JavaScript, Node.js, Express.js, React.js, SQL' },
   { label: 'Databases', value: 'PostgreSQL, MySQL, MongoDB' },
   {
+    label: 'Auth & Security',
+    value: 'Amazon Cognito, IAM, OIDC',
+  },
+  {
     label: 'AWS',
     value:
       'Lambda, EC2, ECS, S3, RDS, VPC, CloudFront, SES, SNS, EventBridge, IAM, Cognito, OIDC, CloudWatch, CloudTrail',

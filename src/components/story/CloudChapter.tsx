@@ -10,7 +10,7 @@ interface CloudChapterProps {
 
 const ARCH_NODES = [
   { id: 'users', x: 70, y: 120, label: 'Candidates' },
-  { id: 'cognito', x: 225, y: 120, label: 'Cognito' },
+  { id: 'cognito', x: 225, y: 120, label: 'Amazon Cognito' },
   { id: 'lambda', x: 390, y: 120, label: 'AWS Lambda' },
   { id: 'rds', x: 550, y: 120, label: 'RDS / S3' },
   { id: 'gha', x: 390, y: 36, label: 'GitHub Actions' },
