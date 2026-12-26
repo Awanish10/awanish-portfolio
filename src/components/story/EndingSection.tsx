@@ -1,7 +1,16 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Download, Github, Mail, MessageCircle, Youtube } from 'lucide-react';
+import {
+  ArrowUp,
+  ArrowUpRight,
+  Download,
+  Github,
+  Mail,
+  MessageCircle,
+  Phone,
+  Youtube,
+} from 'lucide-react';
 import { links, narration } from '@/data/story';
 
 interface EndingSectionProps {
@@ -21,7 +30,7 @@ export default function EndingSection({ reduced }: EndingSectionProps) {
   return (
     <section
       id="ending"
-      className="relative min-h-[86svh] flex flex-col justify-between px-6 pt-24 pb-12 border-t border-slate-800/80 dot-subtle-grid bg-gradient-to-b from-[#0d1424] to-[#0b1120]"
+      className="relative min-h-[82svh] flex flex-col justify-between px-6 pt-24 pb-12 border-t border-slate-800/80 dot-subtle-grid bg-gradient-to-b from-[#0d1424] to-[#0b1120]"
     >
       <div
         aria-hidden="true"
@@ -30,7 +39,7 @@ export default function EndingSection({ reduced }: EndingSectionProps) {
 
       <motion.div
         {...revealProps}
-        className="relative max-w-3xl mx-auto text-center my-auto space-y-10"
+        className="relative max-w-2xl mx-auto text-center my-auto space-y-8"
       >
         <div className="flex justify-center" aria-hidden="true">
           <span className="h-3.5 w-3.5 rounded-full data-dot-glow" />
@@ -40,10 +49,11 @@ export default function EndingSection({ reduced }: EndingSectionProps) {
           {narration.ending.line}
         </h2>
 
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+        {/* Tier 1: Primary Contact Actions */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
           <a
             href={`mailto:${links.email}`}
-            className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl text-sm font-semibold bg-amber-400 text-slate-950 hover:bg-amber-300 transition-all shadow-[0_0_28px_-8px_rgba(251,191,36,0.5)]"
+            className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl text-sm font-semibold bg-amber-400 text-slate-950 hover:bg-amber-300 transition-all shadow-[0_0_28px_-8px_rgba(251,191,36,0.5)]"
           >
             <Mail className="h-4 w-4" />
             <span>Email</span>
@@ -53,72 +63,66 @@ export default function EndingSection({ reduced }: EndingSectionProps) {
             href={links.whatsapp}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl text-sm font-medium border border-slate-700 bg-slate-900/70 text-slate-100 hover:border-amber-400/60 hover:text-amber-200 transition-colors"
+            className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl text-sm font-medium border border-slate-600 bg-slate-900/75 text-slate-100 hover:border-amber-400/60 hover:text-amber-200 transition-colors"
           >
             <MessageCircle className="h-4 w-4" />
             <span>WhatsApp</span>
           </a>
 
           <a
-            href={links.github}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl text-sm font-medium border border-slate-700 bg-slate-900/70 text-slate-100 hover:border-amber-400/60 hover:text-amber-200 transition-colors"
-          >
-            <Github className="h-4 w-4" />
-            <span>GitHub</span>
-          </a>
-
-          <a
-            href={links.youtube}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl text-sm font-medium border border-slate-700 bg-slate-900/70 text-slate-100 hover:border-amber-400/60 hover:text-amber-200 transition-colors"
-          >
-            <Youtube className="h-4 w-4" />
-            <span>YouTube</span>
-          </a>
-
-          <a
             href={links.resume}
             download="Awanish_Mishra_Resume.pdf"
-            className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl text-sm font-medium border border-slate-700 bg-slate-900/70 text-slate-100 hover:border-amber-400/60 hover:text-amber-200 transition-colors"
+            className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl text-sm font-medium border border-slate-600 bg-slate-900/75 text-slate-100 hover:border-amber-400/60 hover:text-amber-200 transition-colors"
           >
             <Download className="h-4 w-4" />
             <span>Download Resume</span>
           </a>
         </div>
 
-        <p className="font-mono text-xs text-slate-400">
-          {links.email} · {links.githubLabel}
-        </p>
-      </motion.div>
-
-      <footer className="relative max-w-5xl w-full mx-auto pt-12 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-slate-400">
-        <span>Awanish Mishra · Noida, India</span>
-        <div className="flex flex-wrap items-center justify-center gap-5">
-          <a href={links.phoneHref} className="hover:text-amber-200 transition-colors">
-            Phone: {links.phone}
-          </a>
+        {/* Tier 2: Profiles & Direct Phone */}
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 pt-2 text-xs font-mono text-slate-300">
           <a
-            href={links.whatsapp}
+            href={links.github}
             target="_blank"
             rel="noreferrer"
-            className="hover:text-amber-200 transition-colors inline-flex items-center gap-1"
+            className="inline-flex items-center gap-1.5 hover:text-amber-200 transition-colors"
           >
-            WhatsApp: {links.whatsappLabel}
-            <ArrowUpRight className="h-3 w-3" />
+            <Github className="h-3.5 w-3.5" />
+            <span>GitHub</span>
+            <ArrowUpRight className="h-3 w-3 opacity-60" />
           </a>
+
           <a
             href={links.youtube}
             target="_blank"
             rel="noreferrer"
-            className="hover:text-amber-200 transition-colors inline-flex items-center gap-1"
+            className="inline-flex items-center gap-1.5 hover:text-amber-200 transition-colors"
           >
-            YouTube
-            <ArrowUpRight className="h-3 w-3" />
+            <Youtube className="h-3.5 w-3.5" />
+            <span>YouTube</span>
+            <ArrowUpRight className="h-3 w-3 opacity-60" />
+          </a>
+
+          <a
+            href={links.phoneHref}
+            className="inline-flex items-center gap-1.5 hover:text-amber-200 transition-colors"
+          >
+            <Phone className="h-3.5 w-3.5" />
+            <span>{links.phone}</span>
           </a>
         </div>
+      </motion.div>
+
+      <footer className="relative max-w-5xl w-full mx-auto pt-10 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-slate-400">
+        <span>Awanish Mishra · Noida</span>
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })}
+          className="inline-flex items-center gap-1.5 text-slate-300 hover:text-amber-200 transition-colors"
+        >
+          <span>Back to top</span>
+          <ArrowUp className="h-3.5 w-3.5" />
+        </button>
       </footer>
     </section>
   );
