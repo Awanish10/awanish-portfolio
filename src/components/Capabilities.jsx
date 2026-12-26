@@ -34,7 +34,7 @@ export default function Capabilities() {
   const [flowRef, flowVisible] = useReveal();
 
   return (
-    <section id="capabilities" className="py-20 sm:py-24 relative">
+    <section id="capabilities" className="py-20 sm:py-24 relative border-t border-neutral-200 dark:border-neutral-800">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <SectionHeading
           eyebrow="Engineering Focus"
@@ -51,28 +51,28 @@ export default function Capabilities() {
             return (
               <div
                 key={cap.id}
-                className="group relative rounded-2xl border border-slate-200 dark:border-slate-800/90 bg-white/80 dark:bg-surface-900/60 p-6 hover:border-emerald-500/40 transition-all duration-300 hover:-translate-y-0.5"
+                className="group relative rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-surface-900 p-6 hover:border-black dark:hover:border-white transition-all duration-300 hover:-translate-y-0.5"
                 style={{ transitionDelay: `${idx * 60}ms` }}
               >
                 <div className="flex items-start justify-between gap-4 mb-4">
-                  <div className="h-11 w-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 group-hover:scale-105 transition-transform">
+                  <div className="h-11 w-11 rounded-xl bg-black dark:bg-white text-white dark:text-black flex items-center justify-center group-hover:scale-105 transition-transform">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="font-mono text-[11px] text-slate-400 dark:text-slate-500">
+                  <span className="font-mono text-[11px] text-neutral-400 dark:text-neutral-500">
                     0{idx + 1}
                   </span>
                 </div>
-                <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white mb-2">
+                <h3 className="font-display text-lg font-semibold text-black dark:text-white mb-2">
                   {cap.title}
                 </h3>
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4">
                   {cap.description}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {cap.metrics.map((m) => (
                     <span
                       key={m}
-                      className="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-surface-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700/70"
+                      className="font-mono text-[11px] px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 border border-neutral-200 dark:border-neutral-700"
                     >
                       {m}
                     </span>
@@ -86,15 +86,15 @@ export default function Capabilities() {
         {/* Cloud Reference Flow */}
         <div
           ref={flowRef}
-          className={`mt-10 rounded-2xl border border-slate-200 dark:border-slate-800/90 bg-white/70 dark:bg-surface-900/50 p-5 sm:p-6 reveal ${
+          className={`mt-10 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-surface-900 p-5 sm:p-6 reveal ${
             flowVisible ? 'is-visible' : ''
           }`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
-            <div className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <div className="font-mono text-xs uppercase tracking-wider text-black dark:text-white font-semibold">
               Typical AWS Request Pipeline
             </div>
-            <div className="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
+            <div className="font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
               Serverless & Containerized Architecture
             </div>
           </div>
@@ -104,22 +104,22 @@ export default function Capabilities() {
               const Icon = node.icon;
               return (
                 <React.Fragment key={node.label}>
-                  <div className="flex md:flex-col items-center gap-3 md:gap-2 flex-1 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/90 dark:bg-surface-950/70 px-3.5 py-3 text-left md:text-center hover:border-emerald-500/40 transition-colors">
-                    <div className="h-9 w-9 shrink-0 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                  <div className="flex md:flex-col items-center gap-3 md:gap-2 flex-1 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black px-3.5 py-3 text-left md:text-center hover:border-black dark:hover:border-white transition-colors">
+                    <div className="h-9 w-9 shrink-0 rounded-lg bg-neutral-100 dark:bg-neutral-900 text-black dark:text-white border border-neutral-200 dark:border-neutral-800 flex items-center justify-center">
                       <Icon className="h-4 w-4" />
                     </div>
                     <div>
-                      <div className="text-xs font-semibold text-slate-900 dark:text-white leading-tight">
+                      <div className="text-xs font-semibold text-black dark:text-white leading-tight">
                         {node.label}
                       </div>
-                      <div className="font-mono text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">
+                      <div className="font-mono text-[10px] text-neutral-500 dark:text-neutral-400 mt-0.5">
                         {node.sub}
                       </div>
                     </div>
                   </div>
                   {index < archFlow.length - 1 && (
                     <ChevronRight
-                      className="hidden md:block h-4 w-4 text-slate-400 dark:text-slate-600 shrink-0"
+                      className="hidden md:block h-4 w-4 text-neutral-400 dark:text-neutral-600 shrink-0"
                       aria-hidden="true"
                     />
                   )}

@@ -20,78 +20,95 @@ export default function Credentials() {
           ref={ref}
           className={`grid lg:grid-cols-3 gap-5 reveal ${visible ? 'is-visible' : ''}`}
         >
-          {certifications.map((cert) => (
-            <div
-              key={cert.badge}
-              className={`relative rounded-2xl border p-6 overflow-hidden transition-all hover:-translate-y-0.5 ${
-                cert.highlight
-                  ? 'border-emerald-500/40 bg-gradient-to-br from-emerald-500/10 via-white to-white dark:from-emerald-500/10 dark:via-surface-900/90 dark:to-surface-900/70'
-                  : 'border-slate-200 dark:border-slate-800/90 bg-white dark:bg-surface-900/65 hover:border-cyan-500/40'
-              }`}
-            >
-              <div className="flex items-start justify-between gap-3 mb-5">
+          {certifications.map((cert) => {
+            const isHero = cert.highlight;
+            return (
+              <div
+                key={cert.badge}
+                className={`relative rounded-2xl border p-6 overflow-hidden transition-all hover:-translate-y-0.5 ${
+                  isHero
+                    ? 'border-black bg-black text-white dark:border-white dark:bg-white dark:text-black'
+                    : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-surface-900 text-black dark:text-white hover:border-black dark:hover:border-white'
+                }`}
+              >
+                <div className="flex items-start justify-between gap-3 mb-5">
+                  <div
+                    className={`h-12 w-12 rounded-xl flex items-center justify-center border ${
+                      isHero
+                        ? 'bg-white/10 text-white border-white/25 dark:bg-black/10 dark:text-black dark:border-black/25'
+                        : 'bg-neutral-100 dark:bg-neutral-800 text-black dark:text-white border-neutral-200 dark:border-neutral-700'
+                    }`}
+                  >
+                    {isHero ? <Award className="h-6 w-6" /> : <ShieldCheck className="h-6 w-6" />}
+                  </div>
+                  <span
+                    className={`font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full border ${
+                      isHero
+                        ? 'bg-white text-black border-white dark:bg-black dark:text-white dark:border-black font-semibold'
+                        : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border-neutral-200 dark:border-neutral-700'
+                    }`}
+                  >
+                    {cert.level}
+                  </span>
+                </div>
+
                 <div
-                  className={`h-12 w-12 rounded-2xl flex items-center justify-center border ${
-                    cert.highlight
-                      ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
-                      : 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/25'
+                  className={`font-mono text-[11px] mb-1.5 ${
+                    isHero
+                      ? 'text-neutral-400 dark:text-neutral-600'
+                      : 'text-neutral-500 dark:text-neutral-400'
                   }`}
                 >
-                  {cert.highlight ? (
-                    <Award className="h-6 w-6" />
-                  ) : (
-                    <ShieldCheck className="h-6 w-6" />
-                  )}
+                  {cert.issuer}
                 </div>
-                <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 dark:bg-surface-800 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">
-                  {cert.level}
-                </span>
-              </div>
+                <h3 className="font-display text-lg font-bold leading-snug">{cert.title}</h3>
 
-              <div className="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 mb-1.5">
-                {cert.issuer}
+                <div
+                  className={`mt-5 pt-4 border-t flex items-center justify-between font-mono text-[11px] ${
+                    isHero
+                      ? 'border-white/15 text-neutral-400 dark:border-black/15 dark:text-neutral-600'
+                      : 'border-neutral-200 dark:border-neutral-800 text-neutral-500 dark:text-neutral-400'
+                  }`}
+                >
+                  <span>Credential</span>
+                  <span
+                    className={`font-semibold ${
+                      isHero ? 'text-white dark:text-black' : 'text-black dark:text-white'
+                    }`}
+                  >
+                    {cert.badge}
+                  </span>
+                </div>
               </div>
-              <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white leading-snug">
-                {cert.title}
-              </h3>
-
-              <div className="mt-5 pt-4 border-t border-slate-200/60 dark:border-slate-800/80 flex items-center justify-between font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                <span>Credential</span>
-                <span className="font-semibold text-slate-700 dark:text-slate-300">
-                  {cert.badge}
-                </span>
-              </div>
-            </div>
-          ))}
+            );
+          })}
 
           {/* Education Card */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800/90 bg-white dark:bg-surface-900/65 p-6 hover:border-amber-500/40 transition-all hover:-translate-y-0.5 flex flex-col justify-between">
+          <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-surface-900 p-6 hover:border-black dark:hover:border-white transition-all hover:-translate-y-0.5 flex flex-col justify-between">
             <div>
               <div className="flex items-start justify-between gap-3 mb-5">
-                <div className="h-12 w-12 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/25 flex items-center justify-center">
+                <div className="h-12 w-12 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-black dark:text-white border border-neutral-200 dark:border-neutral-700 flex items-center justify-center">
                   <GraduationCap className="h-6 w-6" />
                 </div>
-                <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 dark:bg-surface-800 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">
+                <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700">
                   Class of {education.year}
                 </span>
               </div>
 
-              <div className="font-mono text-[11px] text-amber-600 dark:text-amber-400 mb-1.5">
+              <div className="font-mono text-[11px] text-neutral-500 dark:text-neutral-400 mb-1.5">
                 Education
               </div>
-              <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white leading-snug">
+              <h3 className="font-display text-lg font-bold text-black dark:text-white leading-snug">
                 {education.degree}
               </h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 mt-2">
+              <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-2">
                 {education.university}
               </p>
             </div>
 
-            <div className="mt-5 pt-4 border-t border-slate-200/60 dark:border-slate-800/80 flex items-center justify-between font-mono text-[11px] text-slate-500 dark:text-slate-400">
+            <div className="mt-5 pt-4 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
               <span>Postgraduate Degree</span>
-              <span className="font-semibold text-slate-700 dark:text-slate-300">
-                {education.year}
-              </span>
+              <span className="font-semibold text-black dark:text-white">{education.year}</span>
             </div>
           </div>
         </div>

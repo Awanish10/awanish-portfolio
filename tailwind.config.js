@@ -11,35 +11,23 @@ export default {
       },
       colors: {
         surface: {
-          950: '#070b14',
-          900: '#0b1120',
-          850: '#101828',
-          800: '#162033',
-          700: '#212e47',
-        },
-        accent: {
-          DEFAULT: '#10b981',
-          soft: '#34d399',
-          cyan: '#22d3ee',
-          amber: '#f59e0b',
+          950: '#050505',
+          900: '#0a0a0a',
+          850: '#121212',
+          800: '#171717',
+          700: '#262626',
         },
       },
       boxShadow: {
-        glow: '0 0 40px -12px rgba(16, 185, 129, 0.35)',
-        'glow-cyan': '0 0 40px -12px rgba(34, 211, 238, 0.3)',
+        sharp: '0 8px 30px -12px rgba(0, 0, 0, 0.16)',
+        'sharp-dark': '0 10px 35px -12px rgba(255, 255, 255, 0.08)',
       },
       animation: {
-        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        float: 'float 6s ease-in-out infinite',
-        fadeInUp: 'fadeInUp 0.6s ease-out forwards',
+        fadeInUp: 'fadeInUp 0.55s ease-out forwards',
       },
       keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-8px)' },
-        },
         fadeInUp: {
-          from: { opacity: '0', transform: 'translateY(16px)' },
+          from: { opacity: '0', transform: 'translateY(14px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
       },

@@ -22,7 +22,7 @@ const SECTION_IDS = [
 
 export default function App() {
   const [theme, setTheme] = useState(() => {
-    if (typeof window === 'undefined') return 'dark';
+    if (typeof window === 'undefined') return 'light';
     return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
   });
 
@@ -36,7 +36,7 @@ export default function App() {
       root.classList.remove('dark');
     }
     try {
-      localStorage.setItem('am-theme', theme);
+      localStorage.setItem('am-theme-v2', theme);
     } catch {
       // ignore storage errors
     }
@@ -45,7 +45,7 @@ export default function App() {
   const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-surface-950 dark:text-slate-100 transition-colors duration-300">
+    <div className="min-h-screen bg-white text-black dark:bg-surface-950 dark:text-white transition-colors duration-300">
       <Navbar activeSection={activeSection} theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <Hero />

@@ -12,29 +12,6 @@ const iconMap = {
   'ai-tools': Cpu,
 };
 
-const accentStyles = {
-  emerald: {
-    icon: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
-    pill: 'hover:border-emerald-500/40 hover:bg-emerald-500/10 hover:text-emerald-700 dark:hover:text-emerald-300',
-  },
-  cyan: {
-    icon: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20',
-    pill: 'hover:border-cyan-500/40 hover:bg-cyan-500/10 hover:text-cyan-700 dark:hover:text-cyan-300',
-  },
-  amber: {
-    icon: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20',
-    pill: 'hover:border-amber-500/40 hover:bg-amber-500/10 hover:text-amber-700 dark:hover:text-amber-300',
-  },
-  sky: {
-    icon: 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20',
-    pill: 'hover:border-sky-500/40 hover:bg-sky-500/10 hover:text-sky-700 dark:hover:text-sky-300',
-  },
-  teal: {
-    icon: 'bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/20',
-    pill: 'hover:border-teal-500/40 hover:bg-teal-500/10 hover:text-teal-700 dark:hover:text-teal-300',
-  },
-};
-
 export default function Skills() {
   const [selected, setSelected] = useState('all');
   const [ref, visible] = useReveal();
@@ -47,7 +24,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="py-20 sm:py-24 bg-slate-100/60 dark:bg-surface-900/35 border-y border-slate-200/70 dark:border-slate-800/70"
+      className="py-20 sm:py-24 bg-neutral-50 dark:bg-surface-900/50 border-y border-neutral-200 dark:border-neutral-800"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
@@ -63,10 +40,10 @@ export default function Skills() {
           <div className="flex flex-wrap gap-2 -mt-6 md:mt-0 md:mb-12">
             <button
               onClick={() => setSelected('all')}
-              className={`px-3 py-1.5 rounded-xl font-mono text-xs transition-all border ${
+              className={`px-3 py-1.5 rounded-lg font-mono text-xs transition-all border ${
                 selected === 'all'
-                  ? 'bg-slate-900 dark:bg-emerald-500 text-white dark:text-surface-950 border-slate-900 dark:border-emerald-500 font-semibold'
-                  : 'bg-white dark:bg-surface-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-emerald-500/40'
+                  ? 'bg-black dark:bg-white text-white dark:text-black border-black dark:border-white font-semibold'
+                  : 'bg-white dark:bg-surface-950 text-neutral-600 dark:text-neutral-400 border-neutral-300 dark:border-neutral-700 hover:border-black dark:hover:border-white'
               }`}
             >
               All ({skillCategories.reduce((acc, c) => acc + c.items.length, 0)})
@@ -75,10 +52,10 @@ export default function Skills() {
               <button
                 key={cat.id}
                 onClick={() => setSelected(cat.id)}
-                className={`px-3 py-1.5 rounded-xl font-mono text-xs transition-all border ${
+                className={`px-3 py-1.5 rounded-lg font-mono text-xs transition-all border ${
                   selected === cat.id
-                    ? 'bg-slate-900 dark:bg-emerald-500 text-white dark:text-surface-950 border-slate-900 dark:border-emerald-500 font-semibold'
-                    : 'bg-white dark:bg-surface-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-emerald-500/40'
+                    ? 'bg-black dark:bg-white text-white dark:text-black border-black dark:border-white font-semibold'
+                    : 'bg-white dark:bg-surface-950 text-neutral-600 dark:text-neutral-400 border-neutral-300 dark:border-neutral-700 hover:border-black dark:hover:border-white'
                 }`}
               >
                 {cat.shortLabel}
@@ -95,31 +72,26 @@ export default function Skills() {
         >
           {visibleCategories.map((cat) => {
             const Icon = iconMap[cat.id] || Code2;
-            const style = accentStyles[cat.accent] || accentStyles.emerald;
             const isWide = selected === 'all' && cat.id === 'aws';
 
             return (
               <div
                 key={cat.id}
-                className={`rounded-2xl border border-slate-200 dark:border-slate-800/90 bg-white dark:bg-surface-900/75 p-6 transition-all hover:border-slate-300 dark:hover:border-slate-700 ${
+                className={`rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black p-6 transition-all hover:border-black dark:hover:border-white ${
                   isWide ? 'md:col-span-2 lg:col-span-2' : ''
                 }`}
               >
-                <div className="flex items-center justify-between gap-3 mb-4">
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={`h-10 w-10 rounded-xl border flex items-center justify-center ${style.icon}`}
-                    >
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-display font-semibold text-base text-slate-900 dark:text-white">
-                        {cat.label}
-                      </h3>
-                      <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                        {cat.items.length} technologies
-                      </p>
-                    </div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="h-10 w-10 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 text-black dark:text-white flex items-center justify-center">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-display font-semibold text-base text-black dark:text-white">
+                      {cat.label}
+                    </h3>
+                    <p className="font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
+                      {cat.items.length} technologies
+                    </p>
                   </div>
                 </div>
 
@@ -127,7 +99,7 @@ export default function Skills() {
                   {cat.items.map((item) => (
                     <span
                       key={item}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-50 dark:bg-surface-950/70 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-800 transition-colors cursor-default ${style.pill}`}
+                      className="px-3 py-1.5 rounded-md text-xs font-medium bg-neutral-50 dark:bg-surface-900 text-neutral-800 dark:text-neutral-200 border border-neutral-200 dark:border-neutral-800 hover:bg-black hover:text-white hover:border-black dark:hover:bg-white dark:hover:text-black dark:hover:border-white transition-colors cursor-default"
                     >
                       {item}
                     </span>
