@@ -185,3 +185,41 @@ export const companies: CompanyEntry[] = [
     logoAlt: 'Persystent Software Solution badge',
   },
 ];
+
+export interface ClientGroup {
+  name: string;
+  subtitle: string;
+  logo: string;
+  logoAlt: string;
+  logoOnLight?: boolean;
+  url: string;
+  programs: { label: string; code: string; detail?: string }[];
+}
+
+export const thinkExamClients: ClientGroup[] = [
+  {
+    name: 'ALLEN (Kota)',
+    subtitle: 'Digital & Assessment Programs',
+    logo: '/logos/allen.svg',
+    logoAlt: 'ALLEN official logo',
+    url: 'https://allen.in',
+    programs: [
+      { label: 'CSAT', code: 'CS', detail: 'Assessment Test' },
+      { label: 'DSAT', code: 'DS', detail: 'Student Assessment' },
+      { label: 'ALLEN Plus', code: 'A+', detail: 'Digital Platform' },
+    ],
+  },
+  {
+    name: 'MADE EASY',
+    subtitle: 'Scholarship & Online Test Series',
+    logo: '/logos/madeeasy.png',
+    logoAlt: 'MADE EASY official logo',
+    logoOnLight: true,
+    url: 'https://www.madeeasy.in',
+    programs: [
+      { label: 'NST', code: 'NT', detail: 'National Scholarship Test' },
+      { label: 'Online MADE EASY', code: 'OM', detail: 'Online Portal' },
+      { label: 'MADE EASY Challenge', code: 'MC', detail: 'Test Challenge' },
+    ],
+  },
+];

@@ -124,6 +124,13 @@ export default function ExamDayChapter({ reduced }: ExamDayChapterProps) {
               alt="ThinkExam"
               className="h-6 sm:h-7 w-auto opacity-95 mt-1"
             />
+            <div className="flex items-center justify-center gap-4 pt-2 opacity-80">
+              <img src="/logos/allen.svg" alt="ALLEN" className="h-3.5 sm:h-4 w-auto" />
+              <span className="h-3 w-px bg-slate-700" aria-hidden="true" />
+              <span className="bg-white/95 rounded px-2 py-0.5 inline-flex items-center">
+                <img src="/logos/madeeasy.png" alt="MADE EASY" className="h-3 sm:h-3.5 w-auto" />
+              </span>
+            </div>
           </motion.div>
 
           <div className="relative min-h-[370px] sm:min-h-[390px] flex items-center justify-center">
