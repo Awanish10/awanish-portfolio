@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Download, Github, Mail } from 'lucide-react';
+import { ArrowUpRight, Download, Github, Mail, MessageCircle, Youtube } from 'lucide-react';
 import { links, narration } from '@/data/story';
 
 interface EndingSectionProps {
@@ -40,29 +40,49 @@ export default function EndingSection({ reduced }: EndingSectionProps) {
           {narration.ending.line}
         </h2>
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <a
             href={`mailto:${links.email}`}
-            className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl text-sm font-semibold bg-amber-400 text-slate-950 hover:bg-amber-300 transition-all shadow-[0_0_28px_-8px_rgba(251,191,36,0.5)]"
+            className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl text-sm font-semibold bg-amber-400 text-slate-950 hover:bg-amber-300 transition-all shadow-[0_0_28px_-8px_rgba(251,191,36,0.5)]"
           >
             <Mail className="h-4 w-4" />
             <span>Email</span>
           </a>
 
           <a
+            href={links.whatsapp}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl text-sm font-medium border border-slate-700 bg-slate-900/70 text-slate-100 hover:border-amber-400/60 hover:text-amber-200 transition-colors"
+          >
+            <MessageCircle className="h-4 w-4" />
+            <span>WhatsApp</span>
+          </a>
+
+          <a
             href={links.github}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl text-sm font-medium border border-slate-700 bg-slate-900/70 text-slate-100 hover:border-amber-400/60 hover:text-amber-200 transition-colors"
+            className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl text-sm font-medium border border-slate-700 bg-slate-900/70 text-slate-100 hover:border-amber-400/60 hover:text-amber-200 transition-colors"
           >
             <Github className="h-4 w-4" />
             <span>GitHub</span>
           </a>
 
           <a
+            href={links.youtube}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl text-sm font-medium border border-slate-700 bg-slate-900/70 text-slate-100 hover:border-amber-400/60 hover:text-amber-200 transition-colors"
+          >
+            <Youtube className="h-4 w-4" />
+            <span>YouTube</span>
+          </a>
+
+          <a
             href={links.resume}
             download="Awanish_Mishra_Resume.pdf"
-            className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl text-sm font-medium border border-slate-700 bg-slate-900/70 text-slate-100 hover:border-amber-400/60 hover:text-amber-200 transition-colors"
+            className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl text-sm font-medium border border-slate-700 bg-slate-900/70 text-slate-100 hover:border-amber-400/60 hover:text-amber-200 transition-colors"
           >
             <Download className="h-4 w-4" />
             <span>Download Resume</span>
