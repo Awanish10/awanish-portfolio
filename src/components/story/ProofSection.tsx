@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Award, GraduationCap, PlayCircle } from 'lucide-react';
 import {
+  additionalThinkExamClients,
   certifications,
   companies,
   education,
@@ -213,6 +214,21 @@ export default function ProofSection({ reduced }: ProofSectionProps) {
                     </div>
                   ))}
                 </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Additional ThinkExam Clients */}
+          <div className="flex flex-wrap gap-3 pt-1">
+            {additionalThinkExamClients.map((client) => (
+              <div
+                key={client.name}
+                className="rounded-xl border border-slate-700/60 surface-glass px-4 py-2.5 inline-flex items-center gap-3"
+              >
+                <span className="h-7 w-7 rounded-lg bg-slate-800 border border-slate-700 text-amber-300 font-mono text-[10px] font-semibold flex items-center justify-center shrink-0">
+                  {client.code}
+                </span>
+                <span className="text-sm font-medium text-slate-100">{client.name}</span>
               </div>
             ))}
           </div>

@@ -225,3 +225,7 @@ export const thinkExamClients: ClientGroup[] = [
     ],
   },
 ];
+
+export const additionalThinkExamClients = [
+  { name: 'NLET', code: 'NL' },
+];
