@@ -22,8 +22,6 @@ export default function Contact() {
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
     } catch {
       const input = document.createElement('input');
       input.value = profile.email;
@@ -31,14 +29,15 @@ export default function Contact() {
       input.select();
       document.execCommand('copy');
       document.body.removeChild(input);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
     }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2200);
   };
 
   const buildText = () => {
     const sender = name.trim() ? `Hi Awanish, I'm ${name.trim()}.` : 'Hi Awanish,';
-    const body = message.trim() || 'I would like to connect regarding a backend / cloud opportunity.';
+    const body =
+      message.trim() || 'I would like to connect regarding a backend / cloud opportunity.';
     return `${sender}\n\n${body}`;
   };
 
@@ -59,13 +58,13 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-20 sm:py-24 bg-neutral-50 dark:bg-surface-900/50 border-t border-neutral-200 dark:border-neutral-800"
+      className="py-20 sm:py-24 bg-[#fafafa] dark:bg-surface-950 border-t border-neutral-200/80 dark:border-neutral-800 relative"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <SectionHeading
-          eyebrow="Get In Touch"
-          title="Let’s build something reliable together"
-          description="Open to senior Node.js / Backend / Cloud roles, freelance architecture consulting, and interesting engineering collaborations."
+          eyebrow="Contact"
+          title="Let’s talk about your next project"
+          description="Reach out directly via Email, Phone, or WhatsApp—usually replies within a few hours."
         />
 
         <div
@@ -74,16 +73,14 @@ export default function Contact() {
         >
           {/* Direct Contact Cards */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black p-5">
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="h-10 w-10 rounded-lg bg-black dark:bg-white text-white dark:text-black flex items-center justify-center shrink-0">
+            <div className="rounded-3xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-surface-900 p-5 card-elevated">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="h-11 w-11 rounded-2xl bg-black dark:bg-white text-white dark:text-black flex items-center justify-center shrink-0">
                     <Mail className="h-5 w-5" />
                   </div>
                   <div className="min-w-0">
-                    <div className="font-mono text-[11px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                      Email
-                    </div>
+                    <div className="text-xs text-neutral-500 dark:text-neutral-400">Email</div>
                     <a
                       href={`mailto:${profile.email}`}
                       className="text-sm font-semibold text-black dark:text-white hover:underline truncate block"
@@ -95,19 +92,10 @@ export default function Contact() {
                 <button
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
-                  className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-mono border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-surface-900 text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
+                  className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-black text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
                 >
-                  {copied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      <span>Copy</span>
-                    </>
-                  )}
+                  {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                  <span>{copied ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
             </div>
@@ -115,14 +103,14 @@ export default function Contact() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-4">
               <a
                 href={`tel:${profile.phoneHref}`}
-                className="flex items-center gap-3 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black p-5 hover:border-black dark:hover:border-white transition-colors"
+                className="flex items-center gap-3.5 rounded-3xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-surface-900 p-5 card-elevated hover:-translate-y-0.5 transition-all"
               >
-                <div className="h-10 w-10 rounded-lg bg-neutral-100 dark:bg-neutral-900 text-black dark:text-white border border-neutral-200 dark:border-neutral-800 flex items-center justify-center shrink-0">
+                <div className="h-11 w-11 rounded-2xl bg-neutral-100 dark:bg-black text-black dark:text-white border border-neutral-200/80 dark:border-neutral-800 flex items-center justify-center shrink-0">
                   <Phone className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="font-mono text-[11px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                    Phone
+                  <div className="text-xs text-neutral-500 dark:text-neutral-400">
+                    Call or WhatsApp
                   </div>
                   <div className="text-sm font-semibold text-black dark:text-white">
                     {profile.phoneDisplay}
@@ -134,15 +122,13 @@ export default function Contact() {
                 href={profile.github}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-3 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black p-5 hover:border-black dark:hover:border-white transition-colors"
+                className="flex items-center gap-3.5 rounded-3xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-surface-900 p-5 card-elevated hover:-translate-y-0.5 transition-all"
               >
-                <div className="h-10 w-10 rounded-lg bg-neutral-100 dark:bg-neutral-900 text-black dark:text-white border border-neutral-200 dark:border-neutral-800 flex items-center justify-center shrink-0">
+                <div className="h-11 w-11 rounded-2xl bg-neutral-100 dark:bg-black text-black dark:text-white border border-neutral-200/80 dark:border-neutral-800 flex items-center justify-center shrink-0">
                   <Github className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="font-mono text-[11px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                    GitHub
-                  </div>
+                  <div className="text-xs text-neutral-500 dark:text-neutral-400">GitHub</div>
                   <div className="text-sm font-semibold text-black dark:text-white">
                     {profile.githubHandle}
                   </div>
@@ -153,17 +139,17 @@ export default function Contact() {
             <a
               href={profile.resumePath}
               download="Awanish_Mishra_Resume.pdf"
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm bg-black hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-200 text-white dark:text-black transition-all"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl font-semibold text-sm bg-black hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-200 text-white dark:text-black transition-all card-elevated"
             >
               <Download className="h-4 w-4" />
-              <span>Download Full Resume (PDF)</span>
+              <span>Download Resume (PDF)</span>
             </a>
           </div>
 
-          {/* Quick Message Composer */}
+          {/* Quick Friendly Message Composer */}
           <form
             onSubmit={handleSendEmail}
-            className="lg:col-span-7 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black p-6 sm:p-7 flex flex-col justify-between"
+            className="lg:col-span-7 rounded-3xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-surface-900 p-6 sm:p-8 card-elevated flex flex-col justify-between"
           >
             <div className="space-y-4">
               <div>
@@ -171,14 +157,14 @@ export default function Contact() {
                   Send a quick message
                 </h3>
                 <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1">
-                  Write a note below and launch it directly via Email or WhatsApp.
+                  Fill in a short note and send it via Email or WhatsApp in one tap.
                 </p>
               </div>
 
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="block font-mono text-xs text-neutral-600 dark:text-neutral-400 mb-1.5"
+                  className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5"
                 >
                   Your Name
                 </label>
@@ -188,14 +174,14 @@ export default function Contact() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Rahul Sharma"
-                  className="w-full rounded-lg border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-surface-900 px-4 py-2.5 text-sm text-black dark:text-white placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-black/15 dark:focus:ring-white/20 focus:border-black dark:focus:border-white"
+                  className="w-full rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-black px-4 py-3 text-sm text-black dark:text-white placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-black/10 dark:focus:ring-white/15 focus:border-black dark:focus:border-white transition-all"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block font-mono text-xs text-neutral-600 dark:text-neutral-400 mb-1.5"
+                  className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5"
                 >
                   Message
                 </label>
@@ -204,16 +190,16 @@ export default function Contact() {
                   rows={4}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell me about the role, project, or question..."
-                  className="w-full rounded-lg border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-surface-900 px-4 py-2.5 text-sm text-black dark:text-white placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-black/15 dark:focus:ring-white/20 focus:border-black dark:focus:border-white resize-none"
+                  placeholder="Hi Awanish, we have a senior Node.js / AWS role..."
+                  className="w-full rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-black px-4 py-3 text-sm text-black dark:text-white placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-black/10 dark:focus:ring-white/15 focus:border-black dark:focus:border-white transition-all resize-none"
                 />
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-3 pt-5 mt-5 border-t border-neutral-200 dark:border-neutral-800">
+            <div className="flex flex-col sm:flex-row gap-3 pt-6 mt-5 border-t border-neutral-100 dark:border-neutral-800">
               <button
                 type="submit"
-                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg font-semibold text-sm bg-black hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-200 text-white dark:text-black transition-all"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm bg-black hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-200 text-white dark:text-black transition-all"
               >
                 <Send className="h-4 w-4" />
                 <span>Send via Email</span>
@@ -222,15 +208,26 @@ export default function Contact() {
               <button
                 type="button"
                 onClick={handleSendWhatsApp}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg font-semibold text-sm bg-white dark:bg-surface-900 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-black dark:text-white border border-black dark:border-white transition-all"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm bg-white dark:bg-black hover:bg-neutral-100 dark:hover:bg-neutral-800 text-black dark:text-white border border-neutral-300 dark:border-neutral-700 transition-all"
               >
                 <MessageCircle className="h-4 w-4" />
-                <span>Message on WhatsApp</span>
+                <span>Send on WhatsApp</span>
               </button>
             </div>
           </form>
         </div>
       </div>
+
+      {/* Friendly Floating Toast Feedback */}
+      {copied && (
+        <div
+          role="status"
+          className="fixed bottom-6 left-1/2 z-50 toast-in inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-black text-white dark:bg-white dark:text-black text-xs font-semibold shadow-xl"
+        >
+          <Check className="h-3.5 w-3.5" />
+          <span>Email copied to clipboard!</span>
+        </div>
+      )}
     </section>
   );
 }

@@ -8,12 +8,12 @@ export default function Credentials() {
   const [ref, visible] = useReveal();
 
   return (
-    <section id="credentials" className="py-20 sm:py-24">
+    <section id="credentials" className="py-20 sm:py-24 bg-white dark:bg-surface-900/40">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <SectionHeading
           eyebrow="Credentials"
           title="Certifications & education"
-          description="Verified cloud architecture expertise backed by formal computer applications training."
+          description="Verified cloud architecture credentials paired with formal postgraduate study."
         />
 
         <div
@@ -25,27 +25,27 @@ export default function Credentials() {
             return (
               <div
                 key={cert.badge}
-                className={`relative rounded-2xl border p-6 overflow-hidden transition-all hover:-translate-y-0.5 ${
+                className={`relative rounded-3xl border p-7 overflow-hidden card-elevated transition-all hover:-translate-y-0.5 ${
                   isHero
                     ? 'border-black bg-black text-white dark:border-white dark:bg-white dark:text-black'
-                    : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-surface-900 text-black dark:text-white hover:border-black dark:hover:border-white'
+                    : 'border-neutral-200/90 dark:border-neutral-800 bg-[#fafafa] dark:bg-surface-900 text-black dark:text-white'
                 }`}
               >
-                <div className="flex items-start justify-between gap-3 mb-5">
+                <div className="flex items-start justify-between gap-3 mb-6">
                   <div
-                    className={`h-12 w-12 rounded-xl flex items-center justify-center border ${
+                    className={`h-12 w-12 rounded-2xl flex items-center justify-center border ${
                       isHero
-                        ? 'bg-white/10 text-white border-white/25 dark:bg-black/10 dark:text-black dark:border-black/25'
-                        : 'bg-neutral-100 dark:bg-neutral-800 text-black dark:text-white border-neutral-200 dark:border-neutral-700'
+                        ? 'bg-white/10 text-white border-white/20 dark:bg-black/10 dark:text-black dark:border-black/20'
+                        : 'bg-white dark:bg-black text-black dark:text-white border-neutral-200 dark:border-neutral-800'
                     }`}
                   >
                     {isHero ? <Award className="h-6 w-6" /> : <ShieldCheck className="h-6 w-6" />}
                   </div>
                   <span
-                    className={`font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full border ${
+                    className={`text-[11px] font-semibold px-3 py-1 rounded-full ${
                       isHero
-                        ? 'bg-white text-black border-white dark:bg-black dark:text-white dark:border-black font-semibold'
-                        : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border-neutral-200 dark:border-neutral-700'
+                        ? 'bg-white text-black dark:bg-black dark:text-white'
+                        : 'bg-white dark:bg-black text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-800'
                     }`}
                   >
                     {cert.level}
@@ -53,7 +53,7 @@ export default function Credentials() {
                 </div>
 
                 <div
-                  className={`font-mono text-[11px] mb-1.5 ${
+                  className={`text-xs mb-1.5 ${
                     isHero
                       ? 'text-neutral-400 dark:text-neutral-600'
                       : 'text-neutral-500 dark:text-neutral-400'
@@ -64,15 +64,15 @@ export default function Credentials() {
                 <h3 className="font-display text-lg font-bold leading-snug">{cert.title}</h3>
 
                 <div
-                  className={`mt-5 pt-4 border-t flex items-center justify-between font-mono text-[11px] ${
+                  className={`mt-6 pt-4 border-t flex items-center justify-between text-xs ${
                     isHero
                       ? 'border-white/15 text-neutral-400 dark:border-black/15 dark:text-neutral-600'
-                      : 'border-neutral-200 dark:border-neutral-800 text-neutral-500 dark:text-neutral-400'
+                      : 'border-neutral-200/80 dark:border-neutral-800 text-neutral-500 dark:text-neutral-400'
                   }`}
                 >
-                  <span>Credential</span>
+                  <span>Badge ID</span>
                   <span
-                    className={`font-semibold ${
+                    className={`font-mono font-semibold ${
                       isHero ? 'text-white dark:text-black' : 'text-black dark:text-white'
                     }`}
                   >
@@ -84,19 +84,19 @@ export default function Credentials() {
           })}
 
           {/* Education Card */}
-          <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-surface-900 p-6 hover:border-black dark:hover:border-white transition-all hover:-translate-y-0.5 flex flex-col justify-between">
+          <div className="rounded-3xl border border-neutral-200/90 dark:border-neutral-800 bg-[#fafafa] dark:bg-surface-900 p-7 card-elevated transition-all hover:-translate-y-0.5 flex flex-col justify-between">
             <div>
-              <div className="flex items-start justify-between gap-3 mb-5">
-                <div className="h-12 w-12 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-black dark:text-white border border-neutral-200 dark:border-neutral-700 flex items-center justify-center">
+              <div className="flex items-start justify-between gap-3 mb-6">
+                <div className="h-12 w-12 rounded-2xl bg-white dark:bg-black text-black dark:text-white border border-neutral-200 dark:border-neutral-800 flex items-center justify-center">
                   <GraduationCap className="h-6 w-6" />
                 </div>
-                <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700">
-                  Class of {education.year}
+                <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-white dark:bg-black text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-800">
+                  {education.year}
                 </span>
               </div>
 
-              <div className="font-mono text-[11px] text-neutral-500 dark:text-neutral-400 mb-1.5">
-                Education
+              <div className="text-xs text-neutral-500 dark:text-neutral-400 mb-1.5">
+                Postgraduate Degree
               </div>
               <h3 className="font-display text-lg font-bold text-black dark:text-white leading-snug">
                 {education.degree}
@@ -106,9 +106,11 @@ export default function Credentials() {
               </p>
             </div>
 
-            <div className="mt-5 pt-4 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
-              <span>Postgraduate Degree</span>
-              <span className="font-semibold text-black dark:text-white">{education.year}</span>
+            <div className="mt-6 pt-4 border-t border-neutral-200/80 dark:border-neutral-800 flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
+              <span>Completed</span>
+              <span className="font-mono font-semibold text-black dark:text-white">
+                {education.year}
+              </span>
             </div>
           </div>
         </div>
