@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, Award, GraduationCap, PlayCircle } from 'lucide-react';
 import {
   certifications,
+  companies,
   education,
   links,
   narration,
@@ -61,6 +62,75 @@ export default function ProofSection({ reduced }: ProofSectionProps) {
               </div>
             </div>
           ))}
+        </motion.div>
+
+        {/* Companies Worked With (with logos) */}
+        <motion.div {...revealProps} className="space-y-5">
+          <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400">
+            Companies
+          </h3>
+          <div className="grid md:grid-cols-3 gap-4">
+            {companies.map((company) => {
+              const cardInner = (
+                <>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">
+                      {company.period}
+                    </span>
+                    {company.current ? (
+                      <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/35">
+                        Current
+                      </span>
+                    ) : company.url ? (
+                      <ArrowUpRight className="h-3.5 w-3.5 text-slate-500 group-hover:text-amber-300 transition-colors" />
+                    ) : null}
+                  </div>
+
+                  <div className="h-11 flex items-center my-1">
+                    <img
+                      src={company.logo}
+                      alt={company.logoAlt}
+                      className="max-h-9 w-auto object-contain opacity-95"
+                    />
+                  </div>
+
+                  <div>
+                    <p className="text-sm font-medium text-slate-100">{company.role}</p>
+                    <p className="font-mono text-[11px] text-slate-400 mt-0.5">
+                      {company.name} · {company.location}
+                    </p>
+                  </div>
+                </>
+              );
+
+              if (company.url) {
+                return (
+                  <a
+                    key={company.name}
+                    href={company.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`group rounded-2xl border p-6 flex flex-col justify-between gap-4 transition-all hover:-translate-y-0.5 ${
+                      company.current
+                        ? 'border-amber-400/35 bg-gradient-to-br from-amber-500/[0.08] to-slate-900/70'
+                        : 'border-slate-700/60 surface-glass hover:border-amber-400/40'
+                    }`}
+                  >
+                    {cardInner}
+                  </a>
+                );
+              }
+
+              return (
+                <div
+                  key={company.name}
+                  className="rounded-2xl border border-slate-700/60 surface-glass p-6 flex flex-col justify-between gap-4"
+                >
+                  {cardInner}
+                </div>
+              );
+            })}
+          </div>
         </motion.div>
 
         {/* Certifications & Education Grid */}

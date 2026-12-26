@@ -112,14 +112,18 @@ export default function ExamDayChapter({ reduced }: ExamDayChapterProps) {
         />
 
         <div className="relative max-w-4xl w-full flex flex-col justify-center">
-          <motion.div style={{ opacity: headOpacity }} className="space-y-1.5 mb-8 text-center">
+          <motion.div style={{ opacity: headOpacity }} className="space-y-2.5 mb-8 text-center flex flex-col items-center">
             <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-amber-300/90">
-              {narration.chapter2.number} · {narration.chapter2.period} ·{' '}
-              {narration.chapter2.company}
+              {narration.chapter2.number} · {narration.chapter2.period}
             </p>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-slate-100">
               {narration.chapter2.title}
             </h2>
+            <img
+              src="/logos/thinkexam-logo.svg"
+              alt="ThinkExam"
+              className="h-6 sm:h-7 w-auto opacity-95 mt-1"
+            />
           </motion.div>
 
           <div className="relative min-h-[370px] sm:min-h-[390px] flex items-center justify-center">

@@ -83,14 +83,18 @@ export default function CloudChapter({ reduced }: CloudChapterProps) {
         />
 
         <div className="relative max-w-4xl w-full space-y-8 sm:space-y-10 text-center">
-          <motion.div style={{ opacity: headOpacity }} className="space-y-2">
+          <motion.div style={{ opacity: headOpacity }} className="space-y-2.5 flex flex-col items-center">
             <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-sky-300/90">
-              {narration.chapter3.number} · {narration.chapter3.period} ·{' '}
-              {narration.chapter3.company}
+              {narration.chapter3.number} · {narration.chapter3.period}
             </p>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-slate-100">
               {narration.chapter3.title}
             </h2>
+            <img
+              src="/logos/vensysco-white.webp"
+              alt="Vensysco Technologies"
+              className="h-8 sm:h-9 w-auto opacity-95 mt-1"
+            />
           </motion.div>
 
           {/* Self-drawing sky-blue architecture diagram */}

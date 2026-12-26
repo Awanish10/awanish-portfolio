@@ -89,14 +89,20 @@ export default function FirstLineChapter({ reduced }: FirstLineChapterProps) {
         />
 
         <div className="relative max-w-3xl w-full space-y-8 sm:space-y-10">
-          <motion.div style={{ opacity: headOpacity, y: headY }} className="space-y-2">
+          <motion.div style={{ opacity: headOpacity, y: headY }} className="space-y-3">
             <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-amber-300/90">
               {narration.chapter1.number} · {narration.chapter1.period}
             </p>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-slate-100">
               {narration.chapter1.title}
             </h2>
-            <p className="font-mono text-xs text-slate-400">{narration.chapter1.company}</p>
+            <div className="pt-1 flex items-center gap-3">
+              <img
+                src="/logos/persystent.svg"
+                alt="Persystent Software Solution"
+                className="h-9 w-auto opacity-90"
+              />
+            </div>
           </motion.div>
 
           {/* Soft glass code editor where the warm amber dot becomes a blinking cursor */}

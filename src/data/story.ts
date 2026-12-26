@@ -144,3 +144,44 @@ export const links = {
     },
   ],
 };
+
+export interface CompanyEntry {
+  name: string;
+  role: string;
+  period: string;
+  location: string;
+  logo: string;
+  logoAlt: string;
+  url?: string;
+  current?: boolean;
+}
+
+export const companies: CompanyEntry[] = [
+  {
+    name: 'Vensysco Technologies',
+    role: 'Node.js Full Stack Developer',
+    period: 'May 2026 – Present',
+    location: 'India',
+    logo: '/logos/vensysco-white.webp',
+    logoAlt: 'Vensysco Technologies logo',
+    url: 'https://www.vensysco.com',
+    current: true,
+  },
+  {
+    name: 'ThinkExam – Ginger Webs Pvt. Ltd.',
+    role: 'Software Engineer (Full Stack)',
+    period: 'Jun 2021 – May 2026',
+    location: 'Noida, India',
+    logo: '/logos/thinkexam-logo.svg',
+    logoAlt: 'ThinkExam logo',
+    url: 'https://www.thinkexam.com',
+  },
+  {
+    name: 'Persystent Software Solution',
+    role: 'Software Engineer',
+    period: 'May 2019 – Jun 2021',
+    location: 'Noida, India',
+    logo: '/logos/persystent.svg',
+    logoAlt: 'Persystent Software Solution badge',
+  },
+];
