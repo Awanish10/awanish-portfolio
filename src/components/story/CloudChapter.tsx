@@ -41,14 +41,18 @@ export default function CloudChapter({ reduced }: CloudChapterProps) {
         className="min-h-[82svh] flex items-center justify-center px-6 py-20 border-b border-slate-800/70 bg-gradient-to-b from-[#081523] to-[#0b1120]"
       >
         <div className="max-w-3xl w-full space-y-8">
-          <div className="space-y-2">
+          <div className="space-y-3">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-sky-300/90">
-              {narration.chapter3.number} · {narration.chapter3.period} ·{' '}
-              {narration.chapter3.company}
+              {narration.chapter3.number} · {narration.chapter3.period}
             </p>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-slate-100">
               {narration.chapter3.title}
             </h2>
+            <img
+              src="/logos/vensysco-white.webp"
+              alt="Vensysco Technologies"
+              className="h-8 w-auto opacity-95 pt-1"
+            />
           </div>
 
           <div className="rounded-2xl border border-sky-500/25 surface-glass p-6 font-mono text-xs text-sky-100 flex flex-wrap items-center gap-3">

@@ -44,14 +44,18 @@ export default function FirstLineChapter({ reduced }: FirstLineChapterProps) {
         className="min-h-[82svh] flex items-center justify-center px-6 py-20 border-b border-slate-800/70 bg-gradient-to-b from-[#0f172a] to-[#0c1425]"
       >
         <div className="max-w-3xl w-full space-y-8">
-          <div className="space-y-2">
+          <div className="space-y-3">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-300/85">
-              {narration.chapter1.number} · {narration.chapter1.period} ·{' '}
-              {narration.chapter1.company}
+              {narration.chapter1.number} · {narration.chapter1.period}
             </p>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-slate-100">
               {narration.chapter1.title}
             </h2>
+            <img
+              src="/logos/persystent.svg"
+              alt="Persystent Software Solution"
+              className="h-9 w-auto opacity-90 pt-1"
+            />
           </div>
 
           <div className="rounded-2xl border border-slate-700/60 surface-glass p-5 sm:p-6 font-mono text-xs sm:text-sm text-slate-200 space-y-1.5 shadow-2xl">

@@ -75,7 +75,7 @@ export const recruiterSummary = [
   {
     label: 'AWS',
     value:
-      'Lambda, EC2, ECS, S3, RDS, VPC, CloudFront, SES, SNS, EventBridge, IAM, Cognito, OIDC, CloudWatch, CloudTrail',
+      'Lambda, EC2, ECS, S3, RDS, VPC, CloudFront, SES, SNS, EventBridge, CloudWatch, CloudTrail',
   },
   {
     label: 'DevOps',

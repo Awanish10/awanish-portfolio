@@ -17,6 +17,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://awanish-portfolio-tau.vercel.app'),
   title: 'Awanish Mishra — From one query to thousands of candidates',
   description:
     'A scroll-driven story of Awanish Mishra, Node.js Full Stack Developer from Noida — from JavaScript & MySQL to 300,000+ candidate exams and AWS serverless systems.',
@@ -35,7 +36,24 @@ export const metadata: Metadata = {
     title: 'Awanish Mishra — From one query to thousands of candidates',
     description:
       'Every exam has a moment when thousands of people click Start. I build what happens next.',
+    url: 'https://awanish-portfolio-tau.vercel.app',
+    siteName: 'Awanish Mishra',
+    images: [
+      {
+        url: '/profile.jpg',
+        width: 460,
+        height: 460,
+        alt: 'Awanish Mishra — Node.js Full Stack Developer',
+      },
+    ],
     type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Awanish Mishra — From one query to thousands of candidates',
+    description:
+      'Every exam has a moment when thousands of people click Start. I build what happens next.',
+    images: ['/profile.jpg'],
   },
   icons: {
     icon: '/favicon.svg',

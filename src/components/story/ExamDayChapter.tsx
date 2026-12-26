@@ -73,14 +73,21 @@ export default function ExamDayChapter({ reduced }: ExamDayChapterProps) {
         className="min-h-[85svh] flex items-center justify-center px-6 py-20 border-b border-slate-800/70 bg-gradient-to-b from-[#0b1222] to-[#081523]"
       >
         <div className="max-w-3xl w-full space-y-8">
-          <div className="space-y-2">
+          <div className="space-y-3">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-300/85">
-              {narration.chapter2.number} · {narration.chapter2.period} ·{' '}
-              {narration.chapter2.company}
+              {narration.chapter2.number} · {narration.chapter2.period}
             </p>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-slate-100">
               {narration.chapter2.title}
             </h2>
+            <div className="flex flex-wrap items-center gap-4 pt-1">
+              <img src="/logos/thinkexam-logo.svg" alt="ThinkExam" className="h-6 w-auto opacity-95" />
+              <span className="h-3.5 w-px bg-slate-700" aria-hidden="true" />
+              <img src="/logos/allen.svg" alt="ALLEN" className="h-4 w-auto opacity-85" />
+              <span className="bg-white/95 rounded px-2 py-0.5 inline-flex items-center">
+                <img src="/logos/madeeasy.png" alt="MADE EASY" className="h-3.5 w-auto" />
+              </span>
+            </div>
           </div>
 
           <div className="font-mono text-4xl sm:text-6xl font-semibold tracking-tight text-amber-300 tabular-nums">
