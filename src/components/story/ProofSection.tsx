@@ -1,7 +1,8 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { ArrowUpRight, Award, GraduationCap, PlayCircle } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, Award, Check, Copy, GraduationCap, PlayCircle, X } from 'lucide-react';
 import {
   additionalThinkExamClients,
   certifications,
@@ -27,7 +28,31 @@ const subNav = [
   { id: 'tutorials', label: 'YouTube' },
 ];
 
+type CertItem = (typeof certifications)[number];
+
 export default function ProofSection({ reduced }: ProofSectionProps) {
+  const [selectedCert, setSelectedCert] = useState<CertItem | null>(null);
+  const [copiedId, setCopiedId] = useState(false);
+
+  useEffect(() => {
+    if (!selectedCert) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedCert(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selectedCert]);
+
+  const handleCopyCertId = async (id: string) => {
+    try {
+      await navigator.clipboard.writeText(id);
+      setCopiedId(true);
+      setTimeout(() => setCopiedId(false), 1800);
+    } catch {
+      setCopiedId(false);
+    }
+  };
+
   const revealProps = reduced
     ? {}
     : {
@@ -267,18 +292,20 @@ export default function ProofSection({ reduced }: ProofSectionProps) {
           </h3>
           <div className="grid md:grid-cols-3 gap-4">
             {certifications.map((cert, i) => (
-              <a
+              <button
                 key={cert.title}
-                href={cert.url}
-                target="_blank"
-                rel="noreferrer"
-                className={`group rounded-2xl border p-5 flex flex-col justify-between gap-4 transition-all hover:-translate-y-0.5 ${
+                type="button"
+                onClick={() => {
+                  setCopiedId(false);
+                  setSelectedCert(cert);
+                }}
+                className={`text-left group rounded-2xl border p-5 flex flex-col justify-between gap-4 transition-all hover:-translate-y-0.5 ${
                   i === 0
                     ? 'border-amber-400/35 bg-gradient-to-br from-amber-500/[0.1] to-slate-900/70 hover:border-amber-400/60'
                     : 'border-slate-700/60 surface-glass hover:border-amber-400/40'
                 }`}
               >
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center justify-between gap-2 w-full">
                   <Award
                     className={`h-4 w-4 shrink-0 ${
                       i === 0 ? 'text-amber-300' : 'text-sky-300'
@@ -291,14 +318,14 @@ export default function ProofSection({ reduced }: ProofSectionProps) {
                 <p className="text-sm font-medium text-slate-100 leading-snug group-hover:text-amber-200 transition-colors">
                   {cert.title}
                 </p>
-                <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 font-mono text-[10px] text-slate-400">
+                <div className="w-full pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 font-mono text-[10px] text-slate-400">
                   <span>{cert.issued} – {cert.validUntil}</span>
                   <span className="inline-flex items-center gap-1 text-sky-300/90 shrink-0">
-                    View
+                    Preview
                     <ArrowUpRight className="h-3 w-3" />
                   </span>
                 </div>
-              </a>
+              </button>
             ))}
 
             <div className="rounded-2xl border border-slate-700/60 surface-glass p-5 flex flex-col justify-between gap-5">
@@ -356,6 +383,86 @@ export default function ProofSection({ reduced }: ProofSectionProps) {
           </div>
         </motion.div>
       </div>
+
+      {/* In-Page Certificate Preview Modal */}
+      <AnimatePresence>
+        {selectedCert && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={() => setSelectedCert(null)}
+            className="fixed inset-0 z-[70] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedCert.title}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-3xl rounded-2xl border border-slate-700/80 bg-[#0d1424] overflow-hidden shadow-2xl"
+            >
+              <div className="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-slate-100 truncate">
+                    {selectedCert.title}
+                  </p>
+                  <p className="font-mono text-[11px] text-slate-400">
+                    Valid: {selectedCert.issued} – {selectedCert.validUntil}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCert(null)}
+                  aria-label="Close certificate preview"
+                  className="h-8 w-8 rounded-lg border border-slate-700 flex items-center justify-center text-slate-300 hover:text-white hover:border-amber-400/60 transition-colors shrink-0"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="bg-slate-950 p-3 sm:p-4">
+                <img
+                  src={selectedCert.url}
+                  alt={selectedCert.title}
+                  className="w-full h-auto max-h-[65svh] object-contain rounded-lg mx-auto"
+                />
+              </div>
+
+              <div className="px-5 py-3.5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <button
+                  type="button"
+                  onClick={() => handleCopyCertId(selectedCert.credentialId)}
+                  className="inline-flex items-center gap-2 font-mono text-[11px] px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 text-slate-200 hover:border-amber-400/60 transition-colors"
+                >
+                  {copiedId ? (
+                    <Check className="h-3.5 w-3.5 text-amber-300" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
+                  <span>
+                    {copiedId ? 'ID Copied!' : `ID: ${selectedCert.credentialId}`}
+                  </span>
+                </button>
+
+                <a
+                  href={selectedCert.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 font-mono text-[11px] px-3.5 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-semibold hover:bg-amber-300 transition-colors"
+                >
+                  <span>Open full image</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

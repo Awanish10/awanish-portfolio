@@ -1,9 +1,12 @@
 'use client';
 
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowUp,
   ArrowUpRight,
+  Check,
+  Copy,
   Download,
   Github,
   Linkedin,
@@ -19,6 +22,23 @@ interface EndingSectionProps {
 }
 
 export default function EndingSection({ reduced }: EndingSectionProps) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(links.email);
+    } catch {
+      const el = document.createElement('input');
+      el.value = links.email;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
   const revealProps = reduced
     ? {}
     : {
@@ -40,7 +60,7 @@ export default function EndingSection({ reduced }: EndingSectionProps) {
 
       <motion.div
         {...revealProps}
-        className="relative max-w-2xl mx-auto text-center my-auto space-y-8"
+        className="relative max-w-3xl mx-auto text-center my-auto space-y-8"
       >
         <div className="flex justify-center">
           <div className="relative">
@@ -61,7 +81,7 @@ export default function EndingSection({ reduced }: EndingSectionProps) {
         </h2>
 
         {/* Tier 1: Primary Contact Actions */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3 pt-2">
           <a
             href={`mailto:${links.email}`}
             className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl text-sm font-semibold bg-amber-400 text-slate-950 hover:bg-amber-300 transition-all shadow-[0_0_28px_-8px_rgba(251,191,36,0.5)]"
@@ -88,6 +108,20 @@ export default function EndingSection({ reduced }: EndingSectionProps) {
             <Download className="h-4 w-4" />
             <span>Download Resume</span>
           </a>
+
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            aria-label="Copy email address"
+            className="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-xl text-sm font-medium border border-slate-700 bg-slate-900/60 text-slate-200 hover:border-amber-400/60 hover:text-amber-200 transition-colors"
+          >
+            {copied ? (
+              <Check className="h-4 w-4 text-amber-300" />
+            ) : (
+              <Copy className="h-4 w-4" />
+            )}
+            <span>{copied ? 'Copied' : 'Copy Email'}</span>
+          </button>
         </div>
 
         {/* Tier 2: Profiles & Direct Phone */}
@@ -146,6 +180,16 @@ export default function EndingSection({ reduced }: EndingSectionProps) {
           <ArrowUp className="h-3.5 w-3.5" />
         </button>
       </footer>
+
+      {copied && (
+        <div
+          role="status"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-400 text-slate-950 font-mono text-xs font-semibold shadow-xl"
+        >
+          <Check className="h-3.5 w-3.5" />
+          <span>Email copied to clipboard</span>
+        </div>
+      )}
     </section>
   );
 }

@@ -25,6 +25,8 @@ export default function ProgressNav({ activeChapter, reduced }: ProgressNavProps
     }
   };
 
+  const currentMeta = chapters.find((c) => c.id === activeChapter) || chapters[0];
+
   return (
     <>
       <header className="fixed top-0 inset-x-0 z-50 bg-[#0b1120]/80 backdrop-blur-xl border-b border-slate-800/80">
@@ -47,8 +49,11 @@ export default function ProgressNav({ activeChapter, reduced }: ProgressNavProps
               alt="Awanish Mishra"
               className="h-6 w-6 rounded-full object-cover object-left ring-1 ring-amber-400/60 shrink-0"
             />
-            <span className="font-mono text-xs text-slate-200 truncate group-hover:text-amber-200 transition-colors">
+            <span className="font-mono text-xs text-slate-200 truncate group-hover:text-amber-200 transition-colors hidden sm:inline">
               Awanish Mishra
+            </span>
+            <span className="md:hidden font-mono text-[11px] text-amber-300/95 truncate">
+              {currentMeta.shortLabel} · {currentMeta.label}
             </span>
           </button>
 
