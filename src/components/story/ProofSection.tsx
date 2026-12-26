@@ -1,10 +1,11 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Award, GraduationCap } from 'lucide-react';
+import { ArrowUpRight, Award, GraduationCap, PlayCircle } from 'lucide-react';
 import {
   certifications,
   education,
+  links,
   narration,
   proofProjects,
   recruiterSummary,
@@ -134,6 +135,52 @@ export default function ProofSection({ reduced }: ProofSectionProps) {
                   <ArrowUpRight className="h-4 w-4 text-slate-400 group-hover:text-amber-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
                 </div>
                 <span className="font-mono text-xs text-slate-400">{project.displayUrl}</span>
+              </a>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* YouTube Tutorials & Playlists */}
+        <motion.div {...revealProps} className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400">
+              YouTube Tutorials &amp; Playlists
+            </h3>
+            <a
+              href={links.youtube}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 font-mono text-xs text-amber-300 hover:text-amber-200 transition-colors"
+            >
+              <span>@awanishmishra2738</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-4">
+            {links.playlists.map((pl) => (
+              <a
+                key={pl.url}
+                href={pl.url}
+                target="_blank"
+                rel="noreferrer"
+                className="group rounded-2xl border border-slate-700/60 surface-glass p-6 hover:border-amber-400/50 transition-all hover:-translate-y-0.5 flex flex-col justify-between gap-5"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-start gap-3">
+                    <PlayCircle className="h-5 w-5 text-amber-300 shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400 mb-1.5">
+                        YouTube Playlist
+                      </p>
+                      <h4 className="text-base sm:text-lg font-medium text-slate-100 group-hover:text-amber-200 transition-colors leading-snug">
+                        {pl.label}
+                      </h4>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 text-slate-400 group-hover:text-amber-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
+                </div>
+                <span className="font-mono text-xs text-sky-300/85">Watch on YouTube</span>
               </a>
             ))}
           </div>
