@@ -52,10 +52,10 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 sm:py-24 bg-zinc-50/60 dark:bg-zinc-900/30">
+    <section id="contact" className="py-20 sm:py-24 bg-white dark:bg-zinc-950">
       <div className="max-w-5xl mx-auto px-5 sm:px-6">
         <SectionHeading
-          number="06 / Contact"
+          number="07 / Contact"
           title="Get in Touch"
           description="Available for senior Node.js / Backend / Cloud engineering roles and architecture discussions."
         />
@@ -127,6 +127,23 @@ export default function Contact() {
                     className="inline-flex items-center gap-1 hover:underline underline-offset-4"
                   >
                     {profile.githubHandle}
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </dd>
+              </div>
+
+              <div className="py-4">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">
+                  YouTube
+                </dt>
+                <dd className="text-sm font-medium text-zinc-950 dark:text-zinc-50 mt-0.5">
+                  <a
+                    href={profile.youtube}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 hover:underline underline-offset-4"
+                  >
+                    youtube.com/{profile.youtubeHandle}
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 </dd>

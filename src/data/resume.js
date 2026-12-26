@@ -11,6 +11,8 @@ export const profile = {
   whatsappHref: 'https://wa.me/918176858812',
   github: 'https://github.com/Awanish10',
   githubHandle: 'github.com/Awanish10',
+  youtube: 'https://www.youtube.com/@awanishmishra2738',
+  youtubeHandle: '@awanishmishra2738',
   resumePath: '/Awanish_Mishra_Resume.pdf',
   summary:
     'Node.js Full Stack Developer with 7.5+ years of software engineering experience. Builds secure, reliable web applications and APIs for high-traffic use, including an online exam platform supporting 300,000+ candidates. Core skills: Node.js, TypeScript, MySQL, MongoDB and AWS. Oracle Cloud Certified Architect Professional.',
@@ -293,3 +295,26 @@ export const education = {
   university: 'Subharti University',
   year: '2020',
 };
+
+export const youtubePlaylists = [
+  {
+    index: '01',
+    title: 'Git & GitHub Complete Tutorial',
+    subtitle: 'Beginner to Advanced · Version Control & Collaboration',
+    topic: 'Git / GitHub',
+    language: 'Hindi',
+    url: 'https://www.youtube.com/playlist?list=PLc8jMaVma810',
+    description:
+      'End-to-end engineering walkthrough covering version control fundamentals, branching strategies, pull requests, and team collaboration workflows.',
+  },
+  {
+    index: '02',
+    title: 'Linux & Bash Scripting for Developers',
+    subtitle: 'Practical Shell Automation · Hindi Tutorials',
+    topic: 'Linux / Bash',
+    language: 'Hindi',
+    url: 'https://www.youtube.com/playlist?list=PLYbxfKCuQbnI',
+    description:
+      'Hands-on Linux command line and Bash scripting series focused on day-to-day developer productivity, scripting logic, and automation.',
+  },
+];

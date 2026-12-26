@@ -6,6 +6,7 @@ import Projects from './components/Projects';
 import Capabilities from './components/Capabilities';
 import Skills from './components/Skills';
 import Credentials from './components/Credentials';
+import Content from './components/Content';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import { useActiveSection } from './hooks/useReveal';
@@ -17,6 +18,7 @@ const SECTION_IDS = [
   'architecture',
   'skills',
   'credentials',
+  'content',
   'contact',
 ];
 
@@ -54,6 +56,7 @@ export default function App() {
         <Capabilities />
         <Skills />
         <Credentials />
+        <Content />
         <Contact />
       </main>
       <Footer />

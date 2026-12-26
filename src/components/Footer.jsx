@@ -21,6 +21,14 @@ export default function Footer() {
             GitHub
           </a>
           <a
+            href={profile.youtube}
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-zinc-950 dark:hover:text-zinc-50 transition-colors"
+          >
+            YouTube
+          </a>
+          <a
             href={`mailto:${profile.email}`}
             className="hover:text-zinc-950 dark:hover:text-zinc-50 transition-colors"
           >

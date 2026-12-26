@@ -7,7 +7,7 @@ const navLinks = [
   { id: 'projects', label: 'Projects' },
   { id: 'architecture', label: 'Architecture' },
   { id: 'skills', label: 'Skills' },
-  { id: 'credentials', label: 'Credentials' },
+  { id: 'content', label: 'Tutorials' },
   { id: 'contact', label: 'Contact' },
 ];
 
