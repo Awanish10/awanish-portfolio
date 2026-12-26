@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import Capabilities from './components/Capabilities';
-import Skills from './components/Skills';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
+import Capabilities from './components/Capabilities';
+import Skills from './components/Skills';
 import Credentials from './components/Credentials';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -12,10 +12,10 @@ import { useActiveSection } from './hooks/useReveal';
 
 const SECTION_IDS = [
   'home',
-  'capabilities',
-  'skills',
   'experience',
   'projects',
+  'architecture',
+  'skills',
   'credentials',
   'contact',
 ];
@@ -36,7 +36,7 @@ export default function App() {
       root.classList.remove('dark');
     }
     try {
-      localStorage.setItem('am-theme-v2', theme);
+      localStorage.setItem('am-theme-v3', theme);
     } catch {
       // ignore storage errors
     }
@@ -45,14 +45,14 @@ export default function App() {
   const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
 
   return (
-    <div className="min-h-screen bg-white text-black dark:bg-surface-950 dark:text-white transition-colors duration-300">
+    <div className="min-h-screen bg-white text-zinc-950 dark:bg-zinc-950 dark:text-zinc-50 transition-colors duration-200">
       <Navbar activeSection={activeSection} theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <Hero />
-        <Capabilities />
-        <Skills />
         <Experience />
         <Projects />
+        <Capabilities />
+        <Skills />
         <Credentials />
         <Contact />
       </main>

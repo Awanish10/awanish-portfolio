@@ -1,51 +1,45 @@
 import React from 'react';
-import { ArrowUp, Github, Mail, Phone } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { profile } from '../data/resume';
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-surface-950 py-8">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-xs text-neutral-500 dark:text-neutral-400">
-          <span className="font-display font-semibold text-black dark:text-white">
-            {profile.name}
-          </span>
-          <span className="hidden sm:inline text-neutral-300 dark:text-neutral-700">·</span>
-          <span className="font-mono">© {year} · Built with React, Vite & Tailwind</span>
+    <footer className="border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 py-8">
+      <div className="max-w-5xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+        <div className="font-mono">
+          © {year} {profile.name} · {profile.location}
         </div>
-
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-5 font-mono">
           <a
             href={profile.github}
             target="_blank"
             rel="noreferrer"
-            aria-label="GitHub"
-            className="h-9 w-9 inline-flex items-center justify-center rounded-lg border border-neutral-300 dark:border-neutral-700 text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
+            className="hover:text-zinc-950 dark:hover:text-zinc-50 transition-colors"
           >
-            <Github className="h-4 w-4" />
+            GitHub
           </a>
           <a
             href={`mailto:${profile.email}`}
-            aria-label="Email"
-            className="h-9 w-9 inline-flex items-center justify-center rounded-lg border border-neutral-300 dark:border-neutral-700 text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
+            className="hover:text-zinc-950 dark:hover:text-zinc-50 transition-colors"
           >
-            <Mail className="h-4 w-4" />
+            Email
           </a>
           <a
-            href={`tel:${profile.phoneHref}`}
-            aria-label="Phone"
-            className="h-9 w-9 inline-flex items-center justify-center rounded-lg border border-neutral-300 dark:border-neutral-700 text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
+            href={profile.resumePath}
+            download="Awanish_Mishra_Resume.pdf"
+            className="hover:text-zinc-950 dark:hover:text-zinc-50 transition-colors"
           >
-            <Phone className="h-4 w-4" />
+            Resume
           </a>
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             aria-label="Back to top"
-            className="h-9 w-9 inline-flex items-center justify-center rounded-lg bg-black dark:bg-white text-white dark:text-black hover:opacity-80 transition-opacity ml-1"
+            className="inline-flex items-center gap-1 text-zinc-950 dark:text-zinc-50 hover:opacity-70 transition-opacity"
           >
-            <ArrowUp className="h-4 w-4" />
+            <span>Top</span>
+            <ArrowUp className="h-3 w-3" />
           </button>
         </div>
       </div>
