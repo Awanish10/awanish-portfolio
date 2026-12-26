@@ -27,70 +27,82 @@ export default function ProofSection({ reduced }: ProofSectionProps) {
   return (
     <section
       id="proof"
-      className="relative px-5 sm:px-6 py-24 sm:py-28 border-t border-white/10 bg-[#080808]"
+      className="relative px-5 sm:px-6 py-24 sm:py-28 border-t border-slate-800/80 bg-[#0d1424]"
     >
       <div className="max-w-5xl mx-auto space-y-16">
-        {/* Heading */}
         <motion.div {...revealProps} className="space-y-3">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-300/85">
             {narration.chapter4.number}
           </p>
-          <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
+          <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-slate-100">
             {narration.chapter4.title}
           </h2>
-          <p className="text-sm sm:text-base text-zinc-400 max-w-xl">
+          <p className="text-sm sm:text-base text-slate-400 max-w-xl">
             Verified credentials, education, and live production websites.
           </p>
         </motion.div>
 
-        {/* Quick Recruiter Summary Ledger (landing target for "Skip to summary") */}
-        <motion.div {...revealProps} className="border-t border-b border-white/10 divide-y divide-white/10">
+        {/* Quick Recruiter Summary Ledger */}
+        <motion.div
+          {...revealProps}
+          className="rounded-2xl border border-slate-800 surface-glass px-6 py-2 divide-y divide-slate-800/80"
+        >
           {recruiterSummary.map((row) => (
             <div
               key={row.label}
               className="py-4 grid sm:grid-cols-12 gap-1.5 sm:gap-6 items-baseline"
             >
-              <div className="sm:col-span-3 font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-500">
+              <div className="sm:col-span-3 font-mono text-[11px] uppercase tracking-[0.16em] text-amber-300/80">
                 {row.label}
               </div>
-              <div className="sm:col-span-9 text-sm text-zinc-200 leading-relaxed">
+              <div className="sm:col-span-9 text-sm text-slate-200 leading-relaxed">
                 {row.value}
               </div>
             </div>
           ))}
         </motion.div>
 
-        {/* Certifications & Education Grid (Card grid appears only at the end) */}
+        {/* Certifications & Education Grid */}
         <motion.div {...revealProps} className="space-y-5">
-          <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
+          <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400">
             Certifications &amp; Education
           </h3>
           <div className="grid md:grid-cols-3 gap-4">
-            {certifications.map((cert) => (
+            {certifications.map((cert, i) => (
               <div
                 key={cert.title}
-                className="border border-white/12 bg-zinc-950 p-6 flex flex-col justify-between gap-6"
+                className={`rounded-2xl border p-6 flex flex-col justify-between gap-6 transition-colors ${
+                  i === 0
+                    ? 'border-amber-400/35 bg-gradient-to-br from-amber-500/[0.1] to-slate-900/70'
+                    : 'border-slate-700/60 surface-glass hover:border-slate-600'
+                }`}
               >
                 <div className="flex items-start justify-between gap-3">
-                  <Award className="h-5 w-5 text-white shrink-0" />
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400 border border-white/15 px-2 py-0.5">
+                  <Award
+                    className={`h-5 w-5 shrink-0 ${
+                      i === 0 ? 'text-amber-300' : 'text-sky-300'
+                    }`}
+                  />
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-200 border border-slate-700 bg-slate-900/80 px-2.5 py-0.5 rounded-full">
                     {cert.level}
                   </span>
                 </div>
-                <p className="text-base font-medium text-white leading-snug">{cert.title}</p>
+                <p className="text-base font-medium text-slate-100 leading-snug">{cert.title}</p>
               </div>
             ))}
 
-            <div className="border border-white/12 bg-zinc-950 p-6 flex flex-col justify-between gap-6">
+            <div className="rounded-2xl border border-slate-700/60 surface-glass p-6 flex flex-col justify-between gap-6 hover:border-slate-600 transition-colors">
               <div className="flex items-start justify-between gap-3">
-                <GraduationCap className="h-5 w-5 text-white shrink-0" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400 border border-white/15 px-2 py-0.5">
+                <GraduationCap className="h-5 w-5 text-slate-200 shrink-0" />
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-300 border border-slate-700 bg-slate-900/80 px-2.5 py-0.5 rounded-full">
                   {education.year}
                 </span>
               </div>
               <div>
-                <p className="text-base font-medium text-white leading-snug">{education.degree}</p>
-                <p className="text-xs text-zinc-400 mt-1">{education.institution}</p>
+                <p className="text-base font-medium text-slate-100 leading-snug">
+                  {education.degree}
+                </p>
+                <p className="text-xs text-slate-400 mt-1">{education.institution}</p>
               </div>
             </div>
           </div>
@@ -98,7 +110,7 @@ export default function ProofSection({ reduced }: ProofSectionProps) {
 
         {/* Live Projects Grid */}
         <motion.div {...revealProps} className="space-y-5">
-          <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
+          <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400">
             Live Projects
           </h3>
           <div className="grid sm:grid-cols-2 gap-4">
@@ -108,20 +120,20 @@ export default function ProofSection({ reduced }: ProofSectionProps) {
                 href={project.url}
                 target="_blank"
                 rel="noreferrer"
-                className="group border border-white/12 bg-zinc-950 p-6 hover:border-white/40 transition-colors flex flex-col justify-between gap-5"
+                className="group rounded-2xl border border-slate-700/60 surface-glass p-6 hover:border-amber-400/50 transition-all hover:-translate-y-0.5 flex flex-col justify-between gap-5"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500 mb-1.5">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-sky-300/85 mb-1.5">
                       {project.note}
                     </p>
-                    <h4 className="text-lg font-medium text-white group-hover:underline underline-offset-4">
+                    <h4 className="text-lg font-medium text-slate-100 group-hover:text-amber-200 transition-colors">
                       {project.title}
                     </h4>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-zinc-400 group-hover:text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
+                  <ArrowUpRight className="h-4 w-4 text-slate-400 group-hover:text-amber-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
                 </div>
-                <span className="font-mono text-xs text-zinc-400">{project.displayUrl}</span>
+                <span className="font-mono text-xs text-slate-400">{project.displayUrl}</span>
               </a>
             ))}
           </div>

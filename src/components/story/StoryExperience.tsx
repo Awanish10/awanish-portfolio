@@ -36,7 +36,7 @@ export default function StoryExperience() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#050505] text-zinc-50">
+      <div className="min-h-screen bg-[#0b1120] text-[#edf2f7]">
         <ProgressNav activeChapter={activeChapter} reduced={reduced} />
         <main>
           <OpeningChapter reduced={reduced} />

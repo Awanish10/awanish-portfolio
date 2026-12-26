@@ -31,45 +31,44 @@ export default function FirstLineChapter({ reduced }: FirstLineChapterProps) {
   const textOpacity = useTransform(scrollYProgress, [0.28, 0.52, 0.88, 1], [0, 1, 1, 0.2]);
   const textY = useTransform(scrollYProgress, [0.28, 0.52], [20, 0]);
 
-  // Individual code line progressive reveals
-  const code1 = useTransform(scrollYProgress, [0.18, 0.3], [0.15, 1]);
-  const code2 = useTransform(scrollYProgress, [0.3, 0.44], [0.12, 1]);
-  const code3 = useTransform(scrollYProgress, [0.42, 0.56], [0.12, 1]);
-  const code4 = useTransform(scrollYProgress, [0.52, 0.66], [0.12, 1]);
+  const code1 = useTransform(scrollYProgress, [0.18, 0.3], [0.2, 1]);
+  const code2 = useTransform(scrollYProgress, [0.3, 0.44], [0.15, 1]);
+  const code3 = useTransform(scrollYProgress, [0.42, 0.56], [0.15, 1]);
+  const code4 = useTransform(scrollYProgress, [0.52, 0.66], [0.15, 1]);
   const codeOpacities = [code1, code2, code3, code4];
 
   if (reduced) {
     return (
       <section
         id="first-line"
-        className="min-h-[82svh] flex items-center justify-center px-6 py-20 border-b border-white/10"
+        className="min-h-[82svh] flex items-center justify-center px-6 py-20 border-b border-slate-800/70 bg-gradient-to-b from-[#0f172a] to-[#0c1425]"
       >
         <div className="max-w-3xl w-full space-y-8">
           <div className="space-y-2">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-300/85">
               {narration.chapter1.number} · {narration.chapter1.period} ·{' '}
               {narration.chapter1.company}
             </p>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-slate-100">
               {narration.chapter1.title}
             </h2>
           </div>
 
-          <div className="border border-white/15 bg-zinc-950/90 p-5 sm:p-6 font-mono text-xs sm:text-sm text-zinc-300 space-y-1.5">
+          <div className="rounded-2xl border border-slate-700/60 surface-glass p-5 sm:p-6 font-mono text-xs sm:text-sm text-slate-200 space-y-1.5 shadow-2xl">
             {codeLines.map((line, i) => (
               <div key={line} className="flex gap-4">
-                <span className="text-zinc-600 select-none">0{i + 1}</span>
+                <span className="text-slate-500 select-none">0{i + 1}</span>
                 <span>
                   {line}
                   {i === codeLines.length - 1 && (
-                    <span className="inline-block w-2 h-4 bg-white align-middle ml-1.5" />
+                    <span className="inline-block w-2.5 h-4 bg-amber-400 align-middle ml-1.5 rounded-[1px]" />
                   )}
                 </span>
               </div>
             ))}
           </div>
 
-          <p className="text-lg sm:text-2xl text-zinc-200 leading-relaxed max-w-2xl">
+          <p className="text-lg sm:text-2xl text-slate-200 leading-relaxed max-w-2xl">
             {narration.chapter1.line1}
           </p>
         </div>
@@ -81,44 +80,53 @@ export default function FirstLineChapter({ reduced }: FirstLineChapterProps) {
     <section
       id="first-line"
       ref={containerRef}
-      className="relative h-[220svh] border-t border-white/10"
+      className="relative h-[220svh] border-t border-slate-800/70 bg-gradient-to-b from-[#0f172a] via-[#0e1526] to-[#0b1222]"
     >
       <div className="sticky top-0 h-[100svh] flex items-center justify-center px-6 pt-14 overflow-hidden">
-        <div className="max-w-3xl w-full space-y-8 sm:space-y-10">
-          {/* Chapter Header */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/3 right-1/4 h-[380px] w-[480px] rounded-full bg-amber-500/[0.06] blur-[120px]"
+        />
+
+        <div className="relative max-w-3xl w-full space-y-8 sm:space-y-10">
           <motion.div style={{ opacity: headOpacity, y: headY }} className="space-y-2">
-            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-zinc-400">
+            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-amber-300/90">
               {narration.chapter1.number} · {narration.chapter1.period}
             </p>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-slate-100">
               {narration.chapter1.title}
             </h2>
-            <p className="font-mono text-xs text-zinc-500">{narration.chapter1.company}</p>
+            <p className="font-mono text-xs text-slate-400">{narration.chapter1.company}</p>
           </motion.div>
 
-          {/* Dot morphs into blinking cursor inside a minimal JS/MySQL editor */}
+          {/* Soft glass code editor where the warm amber dot becomes a blinking cursor */}
           <motion.div
             style={{ opacity: editorOpacity, y: editorY }}
-            className="border border-white/15 bg-zinc-950/90 overflow-hidden"
+            className="rounded-2xl border border-slate-700/60 surface-glass overflow-hidden shadow-[0_24px_60px_-20px_rgba(0,0,0,0.65)]"
           >
-            <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 font-mono text-[11px] text-zinc-500">
-              <span>app.js — MySQL</span>
-              <span className="h-1.5 w-1.5 rounded-full bg-white/80" />
+            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-700/50 bg-slate-900/50 font-mono text-[11px] text-slate-400">
+              <div className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-slate-600" />
+                <span className="h-2.5 w-2.5 rounded-full bg-slate-600" />
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
+                <span className="ml-2">app.js — MySQL</span>
+              </div>
+              <span className="text-[10px] text-amber-300/90">JS + SQL</span>
             </div>
             <div className="p-5 sm:p-6 font-mono text-xs sm:text-sm space-y-2 overflow-x-auto">
               {codeLines.map((line, i) => (
                 <motion.div
                   key={line}
                   style={{ opacity: codeOpacities[i] }}
-                  className="flex gap-4 whitespace-pre text-zinc-200"
+                  className="flex gap-4 whitespace-pre text-slate-200"
                 >
-                  <span className="text-zinc-600 select-none">0{i + 1}</span>
+                  <span className="text-slate-500 select-none">0{i + 1}</span>
                   <span>
                     {line}
                     {i === codeLines.length - 1 && (
                       <span
                         aria-hidden="true"
-                        className="inline-block w-[9px] h-[17px] bg-white data-dot-glow align-middle ml-2 animate-cursor-blink"
+                        className="inline-block w-[9px] h-[18px] rounded-[2px] bg-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.75)] align-middle ml-2 animate-cursor-blink"
                       />
                     )}
                   </span>
@@ -127,10 +135,9 @@ export default function FirstLineChapter({ reduced }: FirstLineChapterProps) {
             </div>
           </motion.div>
 
-          {/* Exact Chapter 1 Narration */}
           <motion.p
             style={{ opacity: textOpacity, y: textY }}
-            className="text-lg sm:text-2xl text-zinc-200 leading-relaxed max-w-2xl"
+            className="text-lg sm:text-2xl text-slate-200 leading-relaxed max-w-2xl"
           >
             {narration.chapter1.line1}
           </motion.p>

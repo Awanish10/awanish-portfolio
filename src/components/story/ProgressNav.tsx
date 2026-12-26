@@ -27,11 +27,11 @@ export default function ProgressNav({ activeChapter, reduced }: ProgressNavProps
 
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-50 bg-[#050505]/80 backdrop-blur-md border-b border-white/10">
-        {/* Continuous chapter progress bar */}
-        <div className="h-[2px] w-full bg-white/10 relative overflow-hidden">
+      <header className="fixed top-0 inset-x-0 z-50 bg-[#0b1120]/80 backdrop-blur-xl border-b border-slate-800/80">
+        {/* Continuous amber-to-sky chapter progress bar */}
+        <div className="h-[2.5px] w-full bg-slate-800/70 relative overflow-hidden">
           <motion.div
-            className="h-full w-full bg-white origin-left"
+            className="h-full w-full bg-gradient-to-r from-amber-400 via-amber-300 to-sky-400 origin-left"
             style={{ scaleX: reduced ? scrollYProgress : smoothProgress }}
           />
         </div>
@@ -40,10 +40,10 @@ export default function ProgressNav({ activeChapter, reduced }: ProgressNavProps
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })}
-            className="flex items-center gap-2.5 text-left min-w-0"
+            className="flex items-center gap-2.5 text-left min-w-0 group"
           >
-            <span className="h-2 w-2 rounded-full bg-white data-dot-glow shrink-0" />
-            <span className="font-mono text-xs text-zinc-200 truncate">
+            <span className="h-2.5 w-2.5 rounded-full data-dot-glow shrink-0 transition-transform group-hover:scale-125" />
+            <span className="font-mono text-xs text-slate-200 truncate group-hover:text-amber-200 transition-colors">
               Awanish Mishra
             </span>
           </button>
@@ -51,7 +51,7 @@ export default function ProgressNav({ activeChapter, reduced }: ProgressNavProps
           {/* Chapter markers (desktop) */}
           <nav
             aria-label="Story chapters"
-            className="hidden md:flex items-center gap-1 font-mono text-[11px]"
+            className="hidden md:flex items-center gap-1 rounded-full bg-slate-900/80 border border-slate-800 p-1 font-mono text-[11px]"
           >
             {chapters.map((ch) => {
               const isActive = activeChapter === ch.id;
@@ -60,10 +60,10 @@ export default function ProgressNav({ activeChapter, reduced }: ProgressNavProps
                   key={ch.id}
                   type="button"
                   onClick={() => scrollToSection(ch.id)}
-                  className={`px-2.5 py-1 transition-colors border ${
+                  className={`px-2.5 py-1 rounded-full transition-all ${
                     isActive
-                      ? 'text-white border-white/30 bg-white/10'
-                      : 'text-zinc-500 border-transparent hover:text-zinc-200'
+                      ? 'text-slate-950 bg-amber-400 font-semibold shadow-sm'
+                      : 'text-slate-400 hover:text-slate-100'
                   }`}
                 >
                   {ch.shortLabel}
@@ -76,7 +76,7 @@ export default function ProgressNav({ activeChapter, reduced }: ProgressNavProps
           <button
             type="button"
             onClick={() => scrollToSection('proof')}
-            className="shrink-0 font-mono text-[11px] px-3 py-1.5 border border-white/25 text-white hover:bg-white hover:text-black transition-colors"
+            className="shrink-0 font-mono text-[11px] px-3.5 py-1.5 rounded-full border border-slate-700 bg-slate-900/70 text-slate-200 hover:border-amber-400/70 hover:text-amber-200 transition-colors"
           >
             Skip to summary
           </button>
@@ -89,9 +89,9 @@ export default function ProgressNav({ activeChapter, reduced }: ProgressNavProps
           aria-hidden="true"
           className="hidden lg:flex fixed left-6 top-1/2 -translate-y-1/2 z-30 flex-col items-center h-56 pointer-events-none"
         >
-          <div className="relative w-px h-full bg-white/12">
+          <div className="relative w-[1.5px] h-full bg-slate-700/60 rounded-full">
             <motion.div
-              className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 h-2.5 w-2.5 rounded-full bg-white data-dot-glow"
+              className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 h-2.5 w-2.5 rounded-full data-dot-glow"
               style={{ top: spineDotY }}
             />
           </div>

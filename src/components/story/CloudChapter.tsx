@@ -26,7 +26,6 @@ export default function CloudChapter({ reduced }: CloudChapterProps) {
   const headOpacity = useTransform(scrollYProgress, [0, 0.14, 0.88, 1], [0, 1, 1, 0.2]);
   const diagOpacity = useTransform(scrollYProgress, [0.1, 0.24, 0.88, 1], [0, 1, 1, 0.25]);
 
-  // Self-drawing SVG path lengths driven by scroll
   const line1 = useTransform(scrollYProgress, [0.18, 0.34], [0, 1]);
   const line2 = useTransform(scrollYProgress, [0.28, 0.44], [0, 1]);
   const line3 = useTransform(scrollYProgress, [0.38, 0.54], [0, 1]);
@@ -39,30 +38,30 @@ export default function CloudChapter({ reduced }: CloudChapterProps) {
     return (
       <section
         id="into-the-cloud"
-        className="min-h-[82svh] flex items-center justify-center px-6 py-20 border-b border-white/10"
+        className="min-h-[82svh] flex items-center justify-center px-6 py-20 border-b border-slate-800/70 bg-gradient-to-b from-[#081523] to-[#0b1120]"
       >
         <div className="max-w-3xl w-full space-y-8">
           <div className="space-y-2">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-sky-300/90">
               {narration.chapter3.number} · {narration.chapter3.period} ·{' '}
               {narration.chapter3.company}
             </p>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-slate-100">
               {narration.chapter3.title}
             </h2>
           </div>
 
-          <div className="border border-white/15 bg-zinc-950 p-6 font-mono text-xs text-zinc-300 flex flex-wrap items-center gap-3">
+          <div className="rounded-2xl border border-sky-500/25 surface-glass p-6 font-mono text-xs text-sky-100 flex flex-wrap items-center gap-3">
             <span>GitHub Actions</span>
-            <span className="text-zinc-600">→</span>
+            <span className="text-sky-400">→</span>
             <span>AWS Lambda (Node.js)</span>
-            <span className="text-zinc-600">·</span>
+            <span className="text-slate-500">·</span>
             <span>Cognito</span>
-            <span className="text-zinc-600">→</span>
+            <span className="text-sky-400">→</span>
             <span>RDS / S3</span>
           </div>
 
-          <p className="text-lg sm:text-2xl text-zinc-200 leading-relaxed max-w-2xl">
+          <p className="text-lg sm:text-2xl text-slate-200 leading-relaxed max-w-2xl">
             {narration.chapter3.line1}
           </p>
         </div>
@@ -74,25 +73,30 @@ export default function CloudChapter({ reduced }: CloudChapterProps) {
     <section
       id="into-the-cloud"
       ref={containerRef}
-      className="relative h-[250svh] border-t border-white/10"
+      className="relative h-[250svh] border-t border-slate-800/70 bg-gradient-to-b from-[#081523] via-[#09192b] to-[#0b1120]"
     >
       <div className="sticky top-0 h-[100svh] flex items-center justify-center px-6 pt-14 overflow-hidden">
-        <div className="max-w-4xl w-full space-y-8 sm:space-y-10 text-center">
-          {/* Header */}
+        {/* Soft calm sky-blue cloud atmosphere */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 h-[420px] w-[620px] rounded-full bg-sky-500/[0.09] blur-[130px]"
+        />
+
+        <div className="relative max-w-4xl w-full space-y-8 sm:space-y-10 text-center">
           <motion.div style={{ opacity: headOpacity }} className="space-y-2">
-            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-zinc-400">
+            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-sky-300/90">
               {narration.chapter3.number} · {narration.chapter3.period} ·{' '}
               {narration.chapter3.company}
             </p>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-slate-100">
               {narration.chapter3.title}
             </h2>
           </motion.div>
 
-          {/* Self-drawing serverless architecture diagram */}
+          {/* Self-drawing sky-blue architecture diagram */}
           <motion.div
             style={{ opacity: diagOpacity }}
-            className="border border-white/15 bg-zinc-950/80 px-4 py-6 sm:p-8"
+            className="rounded-2xl border border-sky-400/20 surface-glass px-4 py-6 sm:p-8 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.65)]"
           >
             <svg
               viewBox="0 0 620 180"
@@ -100,68 +104,77 @@ export default function CloudChapter({ reduced }: CloudChapterProps) {
               role="img"
               aria-label="Serverless architecture diagram connecting GitHub Actions, Cognito, AWS Lambda, and RDS/S3"
             >
-              {/* Connecting lines draw themselves with scroll */}
               <motion.path
                 d="M 70 120 L 225 120"
-                stroke="rgba(255,255,255,0.65)"
-                strokeWidth="1.5"
+                stroke="#38bdf8"
+                strokeOpacity="0.8"
+                strokeWidth="1.75"
                 fill="none"
                 style={{ pathLength: line1 }}
               />
               <motion.path
                 d="M 225 120 L 390 120"
-                stroke="rgba(255,255,255,0.65)"
-                strokeWidth="1.5"
+                stroke="#38bdf8"
+                strokeOpacity="0.8"
+                strokeWidth="1.75"
                 fill="none"
                 style={{ pathLength: line2 }}
               />
               <motion.path
                 d="M 390 120 L 550 120"
-                stroke="rgba(255,255,255,0.65)"
-                strokeWidth="1.5"
+                stroke="#38bdf8"
+                strokeOpacity="0.8"
+                strokeWidth="1.75"
                 fill="none"
                 style={{ pathLength: line3 }}
               />
               <motion.path
                 d="M 390 36 L 390 120"
-                stroke="rgba(255,255,255,0.5)"
-                strokeWidth="1.5"
+                stroke="#fbbf24"
+                strokeOpacity="0.85"
+                strokeWidth="1.75"
                 strokeDasharray="4 4"
                 fill="none"
                 style={{ pathLength: lineDeploy }}
               />
 
-              {/* Nodes */}
-              {ARCH_NODES.map((node) => (
-                <g key={node.id}>
-                  <circle
-                    cx={node.x}
-                    cy={node.y}
-                    r="16"
-                    fill="#09090b"
-                    stroke="rgba(255,255,255,0.35)"
-                    strokeWidth="1"
-                  />
-                  <circle cx={node.x} cy={node.y} r="4.5" fill="#ffffff" />
-                  <text
-                    x={node.x}
-                    y={node.id === 'gha' ? node.y - 24 : node.y + 34}
-                    textAnchor="middle"
-                    fill="#e4e4e7"
-                    fontSize="11"
-                    fontFamily="var(--font-jetbrains-mono), monospace"
-                  >
-                    {node.label}
-                  </text>
-                </g>
-              ))}
+              {ARCH_NODES.map((node) => {
+                const isDeploy = node.id === 'gha';
+                return (
+                  <g key={node.id}>
+                    <circle
+                      cx={node.x}
+                      cy={node.y}
+                      r="17"
+                      fill="#0b1526"
+                      stroke={isDeploy ? 'rgba(251,191,36,0.55)' : 'rgba(56,189,248,0.5)'}
+                      strokeWidth="1.25"
+                    />
+                    <circle
+                      cx={node.x}
+                      cy={node.y}
+                      r="5"
+                      fill={isDeploy ? '#fbbf24' : '#38bdf8'}
+                    />
+                    <text
+                      x={node.x}
+                      y={isDeploy ? node.y - 25 : node.y + 35}
+                      textAnchor="middle"
+                      fill="#e2e8f0"
+                      fontSize="11.5"
+                      fontFamily="var(--font-jetbrains-mono), monospace"
+                    >
+                      {node.label}
+                    </text>
+                  </g>
+                );
+              })}
             </svg>
           </motion.div>
 
-          {/* Exact Chapter 3 Narration */}
           <motion.p
             style={{ opacity: textOpacity, y: textY }}
-            className="text-lg sm:text-2xl text-zinc-200 leading-relaxed max-w-2xl mx-auto"
+            className="text-lg sm:text-2xl text-slate-200 leading-relaxed max-w-2xl mx-auto"
           >
             {narration.chapter3.line1}
           </motion.p>

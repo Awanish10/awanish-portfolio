@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#050505',
+  themeColor: '#0b1120',
 };
 
 export default function RootLayout({
@@ -53,7 +53,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-sans bg-[#050505] text-zinc-50 selection:bg-white selection:text-black">
+      <body className="font-sans bg-[#0b1120] text-[#edf2f7] selection:bg-amber-400/25 selection:text-amber-200">
         {children}
       </body>
     </html>
