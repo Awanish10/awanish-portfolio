@@ -109,11 +109,26 @@ export default function Contact() {
                   <Phone className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-xs text-neutral-500 dark:text-neutral-400">
-                    Call or WhatsApp
-                  </div>
+                  <div className="text-xs text-neutral-500 dark:text-neutral-400">Phone</div>
                   <div className="text-sm font-semibold text-black dark:text-white">
                     {profile.phoneDisplay}
+                  </div>
+                </div>
+              </a>
+
+              <a
+                href={profile.whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-3.5 rounded-3xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-surface-900 p-5 card-elevated hover:-translate-y-0.5 transition-all"
+              >
+                <div className="h-11 w-11 rounded-2xl bg-neutral-100 dark:bg-black text-black dark:text-white border border-neutral-200/80 dark:border-neutral-800 flex items-center justify-center shrink-0">
+                  <MessageCircle className="h-5 w-5" />
+                </div>
+                <div>
+                  <div className="text-xs text-neutral-500 dark:text-neutral-400">WhatsApp</div>
+                  <div className="text-sm font-semibold text-black dark:text-white">
+                    {profile.whatsappDisplay}
                   </div>
                 </div>
               </a>
